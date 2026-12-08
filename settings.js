@@ -145,5 +145,64 @@
       .catch(function () { clearTimeout(timer); stop('offline'); });
   });
 
+  // ---- نسخة احتياطية: كود أوفلاين جوه التطبيق بس ----
+  show(document.getElementById('bakCard'), !!APP);
+  var bakCard = document.getElementById('bakCard');
+  var bakCode = document.getElementById('bakCode');
+  var bakMsg = document.getElementById('bakMsg');
+  var btnBakCopy = document.getElementById('btnBakCopy');
+  var btnBakRestore = document.getElementById('btnBakRestore');
+  var PREFIX = 'MSH1-';
+  function b64enc(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function b64dec(str) { return decodeURIComponent(escape(atob(str))); }
+  function bakSay(s, ok) {
+    if (!bakMsg) return;
+    bakMsg.textContent = s;
+    bakMsg.hidden = !s;
+    bakMsg.className = 'hint' + (ok ? ' ok-msg' : '');
+  }
+  function buildCode() {
+    if (!window.MG) return '';
+    var data = { v: 1, n: MG.name(), d: MG.done(), s: MG.saved() };
+    return PREFIX + b64enc(JSON.stringify(data));
+  }
+  if (btnBakCopy) btnBakCopy.addEventListener('click', function () {
+    if (!window.MG || !MG.available) { bakSay(t('التخزين مش متاح في المتصفح ده.')); return; }
+    var code = buildCode();
+    if (bakCode) { bakCode.value = code; bakCode.select(); }
+    var copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code);
+        copied = true;
+      }
+    } catch (e) { copied = false; }
+    if (!copied && bakCode) { try { document.execCommand('copy'); copied = true; } catch (e2) { copied = false; } }
+    bakSay(t(copied ? 'اتنسخ الكود — احفظه في مكان آمن.' : 'الكود جاهز تحت — انسخه واحفظه في مكان آمن.'), true);
+  });
+  if (btnBakRestore) btnBakRestore.addEventListener('click', function () {
+    if (!window.MG || !MG.available) { bakSay(t('التخزين مش متاح في المتصفح ده.')); return; }
+    var raw = bakCode ? String(bakCode.value || '').trim() : '';
+    if (!raw) { bakSay(t('الصق الكود الأول.')); return; }
+    if (raw.indexOf(PREFIX) !== 0) raw = PREFIX + raw;
+    var obj = null;
+    try { obj = JSON.parse(b64dec(raw.slice(PREFIX.length))); } catch (e) { obj = null; }
+    if (!obj || obj.v !== 1) { bakSay(t('الكود مش صالح. اتأكد إنك لصقت الكود كله.')); return; }
+    if (!obj.n && !obj.d && !obj.s) { bakSay(t('مفيش بيانات في الكود.')); return; }
+    if (!window.confirm(t('الاسترجاع هيمسح الاسم والتقدّم والنتائج اللي على الجهاز ده ويحط بيانات الكود. نكمل؟'))) return;
+    if (obj.n) MG.setName(String(obj.n));
+    MG.clearDone();
+    var d = obj.d || {};
+    Object.keys(d).forEach(function (k) {
+      var it = d[k] || {};
+      MG.setDone(k, true, it.title || '');
+    });
+    MG.clearSaved();
+    var arr = obj.s || [];
+    for (var i = arr.length - 1; i >= 0; i--) { if (arr[i]) MG.addSaved(arr[i]); }
+    counts();
+    bakSay(t('تم الاسترجاع — الاسم والتقدّم والنتائج رجعوا.'), true);
+  });
+
   counts();
 })();
