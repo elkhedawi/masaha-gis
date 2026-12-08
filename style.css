@@ -216,17 +216,6 @@ textarea{width:100%;min-height:120px;background:#0a0d13;border:1px solid #232c3a
 textarea:focus,select:focus{outline:none;border-color:rgba(200,247,81,.45)}
 select{width:100%;background:#0a0d13;border:1px solid #232c3a;border-radius:12px;padding:11px 12px;color:#e8eef7;font-family:inherit;font-size:13.5px}
 input[type=file]{padding:10px;font-size:12.5px;color:#c3ccd8}
-.printsheet{background:#fdfdfb;color:#111;border-radius:14px;padding:16px;margin-top:12px}
-.ps-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px}
-.ps-title{font-weight:800;font-size:15px}
-.ps-brand{font-size:11px;color:#444}
-.ps-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;font-size:11.5px;margin-bottom:10px}
-.ps-fields label{display:flex;gap:6px;align-items:center;color:#333}
-.ps-fields input{flex:1;min-width:0;border:0;border-bottom:1px solid #999;background:transparent;font-family:inherit;font-size:11.5px;color:#111;padding:2px 4px}
-.ps-grid{width:100%;height:190px;display:block;background:#fff;border:1px solid #dbe1e7;border-radius:6px}
-.ps-notes{margin-top:10px;font-size:11.5px;color:#333}
-.ps-lines i{display:block;height:1px;background:#c9d2dc;margin-top:15px}
-.ps-foot{margin-top:12px;font-size:10px;color:#666;text-align:center}
 .progline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
 .progtxt{font-size:12.5px;color:var(--muted)}
 .progbar{flex:1;min-width:120px;height:8px;background:#0a0d13;border:1px solid #1e2734;border-radius:99px;overflow:hidden}
@@ -248,13 +237,6 @@ input[type=file]{padding:10px;font-size:12.5px;color:#c3ccd8}
 .badge .req{display:block;font-size:10px;color:var(--muted2);margin-top:2px}
 .about-ava.photo{width:104px;height:132px;padding:0;overflow:hidden;background:#0e1117;border-radius:18px;box-shadow:0 0 0 1px #2a3542,0 10px 24px rgba(0,0,0,.45)}
 .about-ava.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
-@media print{
-  header.site,.bottomnav,.tool-head,.hint,.pagetitle,.pagesub,.btn-calc,.btn-ghost,.gapcard,.copyright,#worldmap,#me,#prog,#saved,#badges,#settings,#parked,#utm,#convert{display:none!important}
-  body{background:#fff!important;color:#000!important}
-  main,main .wrap{padding:0!important;margin:0!important}
-  .tool#sheet{border:0!important;background:#fff!important;padding:0!important;margin:0!important;box-shadow:none!important}
-  .printsheet{box-shadow:none;padding:0;margin:0}
-}
 
 .copyright{margin-top:26px;padding-top:14px;border-top:1px solid #161b26;text-align:center;font-size:11.5px;color:var(--muted2);line-height:1.9}
 
@@ -380,7 +362,6 @@ html[data-theme="light"] /* ===== الخرايط + الملف الشخصي =====
 textarea{background:#f2f5f9;border:1px solid #d6dde8;color:#1b2433}
 html[data-theme="light"] select{background:#f2f5f9;border:1px solid #d6dde8;color:#1b2433}
 html[data-theme="light"] input[type=file]{color:#334155}
-html[data-theme="light"] .ps-head{border-bottom:2px solid #d6dde8}
 html[data-theme="light"] .progtxt{color:#5a6678}
 html[data-theme="light"] .progbar{background:#f2f5f9;border:1px solid #d6dde8}
 html[data-theme="light"] .proglink{color:#0e7490}

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07080c">
 <title>الخرايط — مساحة | GIS</title>
-<link rel="stylesheet" href="style.css?v=17">
-<script src="i18n.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=18">
+<script src="i18n.js?v=13"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body data-page="maps">
@@ -123,45 +123,6 @@
       <p class="hint">Shapefile و DWG ملفات مختلفة (قواعد بيانات مكانية وملفات AutoCAD) — مش بتتحول في المتصفح بشكل سليم، وسايبينها بره القسم لحد ما نضيف طريقة صح.</p>
     </section>
 
-    <section class="tool" id="sheet">
-      <div class="tool-head">
-        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></div>
-        <div>
-          <h3>ورقة عمل مساحية جاهزة للطباعة</h3>
-          <p class="sub">اكتب بيانات المشروع واطبعها على A4 — شبكة إحداثيات وخانات ملاحظات تاخدها معاك الموقع.</p>
-        </div>
-      </div>
-      <div class="printsheet" id="sheetArea">
-        <div class="ps-head">
-          <div class="ps-title">ورقة عمل مساحية</div>
-          <div class="ps-brand">مساحة | GIS</div>
-        </div>
-        <div class="ps-fields">
-          <label>اسم المشروع <input id="sheetProj" type="text" value=""></label>
-          <label>المساح <input id="sheetSurveyor" type="text" value=""></label>
-          <label>التاريخ <input id="sheetDate" type="date"></label>
-          <label>مقياس الرسم 1: <input id="sheetScale" type="text" value="1000"></label>
-          <label>الموقع <input id="sheetPlace" type="text" value=""></label>
-          <label>الجهاز <input id="sheetDevice" type="text" value=""></label>
-        </div>
-        <svg class="ps-grid" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
-          <g stroke="#c9d2dc" stroke-width="1">
-            <path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400"/>
-            <path d="M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240M240 0V240M280 0V240M320 0V240M360 0V240"/>
-          </g>
-          <g stroke="#8d99a6" stroke-width="1.4">
-            <path d="M0 0H400V240H0Z"/>
-          </g>
-        </svg>
-        <div class="ps-notes"><span>ملاحظات</span>
-          <div class="ps-lines"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="ps-foot">مساحة | GIS — منصة مهندسي المساحة والطلاب</div>
-      </div>
-      <button class="btn-calc" id="sheetPrint" type="button">اطبع الورقة</button>
-      <p class="hint">الطباعة بتطلع الورقة بس من غير القوايم والزراير. لو المطبعة عندك A4 اختار «Fit to page».</p>
-    </section>
-
     <section class="tool" id="parked">
       <div class="tool-head">
         <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
@@ -180,7 +141,7 @@
       </div>
       <div class="gapcard">
         <h4>تحميل خرائط جاهزة للطباعة</h4>
-        <p>الخرايط الجاهزة بتحتاج خرائط أساس مرخّصة (كنتور وطرق وحدود). لحد ما نتفق على مصدر مرخّص، الورقة المساحية فوق هي الجاهز للطباعة دلوقتي.</p>
+        <p>الخرايط الجاهزة بتحتاج خرائط أساس مرخّصة (كنتور وطرق وحدود)، ولسه بنتفق على مصدر مرخّص.</p>
       </div>
     </section>
     <div class="copyright">حقوق النشر محفوظة بواسطة المهندس/ سيف احمد التهامي</div>
@@ -198,7 +159,7 @@
   <a class="bn" href="settings.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9.1a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9.1a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/></svg>الإعدادات</a>
 </nav>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="maps.js?v=3"></script>
+<script src="maps.js?v=4"></script>
 <script src="worldmap.js?v=3"></script>
 <script src="draw.js?v=3"></script>
 <script src="app.js?v=3"></script>

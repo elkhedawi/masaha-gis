@@ -320,13 +320,6 @@
       download(isKml ? 'converted.kml' : 'converted.geojson', out.value,
         isKml ? 'application/vnd.google-earth.kml+xml' : 'application/geo+json');
     });
-    var pr = document.getElementById('sheetPrint');
-    if (pr) pr.addEventListener('click', function () { window.print(); });
-    var today = document.getElementById('sheetDate');
-    if (today && !today.value) {
-      var d = new Date();
-      today.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    }
 
     if (document.getElementById('utmFwdOut')) runForward();
   }
