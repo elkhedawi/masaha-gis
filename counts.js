@@ -9,4 +9,14 @@
       if (n) set('statTools', n);
     })
     .catch(function () {});
+  fetch('sources.js', { cache: 'no-store' })
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      var m = t.match(/MASAHA_SRC\s*=\s*(\[[\s\S]*\])\s*;?\s*$/);
+      if (!m) return;
+      var arr = JSON.parse(m[1]), n = 0;
+      arr.forEach(function (c) { n += (c.items || []).length; });
+      set('statSources', n);
+    })
+    .catch(function () {});
 })();
