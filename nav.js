@@ -1,4 +1,4 @@
-/* مساحة | GIS — شريط تنقل سفلي بستة عناصر، والأدوات في النص (الإعدادات بقت في الهيدر) */
+/* مساحة | GIS — شريط تنقل سفلي بسبعة عناصر، والأدوات في النص */
 (function () {
   var P = document.body.getAttribute('data-page') || '';
   var IC = {
@@ -14,12 +14,13 @@
     return '<a class="it' + (on ? ' on' : '') + '" href="' + href + '">' + IC[ic] + '<span>' + label + '</span></a>';
   }
   var nav = '<nav class="bnav" aria-label="التنقل">' +
-    tab('index.html', 'home', 'الرئيسية', P === 'home') +
     tab('courses.html', 'book', 'الكورسات', P === 'courses') +
     tab('sources.html', 'layers', 'المصادر', P === 'sources') +
-    '<a class="fabc' + (P === 'tools' ? ' on' : '') + '" href="tools.html" aria-label="الأدوات"><span class="ring">' + IC.ruler + '</span><span>الأدوات</span></a>' +
+    tab('tools.html', 'ruler', 'الأدوات', P === 'tools') +
+    '<a class="fabc' + (P === 'home' ? ' on' : '') + '" href="index.html" aria-label="الرئيسية"><span class="ring">' + IC.home + '</span><span>الرئيسية</span></a>' +
     tab('maps.html', 'map', 'الخرايط', P === 'maps') +
     tab('about.html', 'user', 'عنّي', P === 'about') +
+    tab('settings.html', 'gear', 'الإعدادات', P === 'settings') +
     '</nav>';
   document.body.insertAdjacentHTML('beforeend', nav);
 })();
