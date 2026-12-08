@@ -59,21 +59,29 @@
       var el = document.getElementById(id);
       return el ? el.textContent.trim() : '';
     }
+    function num(id) {
+      var t = txt(id);
+      return (t === '' || t === '—' || t === '-') ? '' : t;
+    }
     var builders = {
       scale: function () {
-        return { title: 'مقياس الرسم', value: '1:' + txt('scN') + ' · ' + txt('scMap') + ' سم على الخريطة = ' + txt('scM') + ' على الأرض' };
+        if (!num('scN') || !num('scM')) return null;
+        return { title: 'مقياس الرسم', value: '1:' + num('scN') + ' · ' + txt('scMap') + ' سم على الخريطة = ' + num('scM') + ' على الأرض' };
       },
       area: function () {
-        return { title: 'مساحة مضلع', value: txt('arM2') + ' م² · ' + txt('arBreak') };
+        if (!num('arM2')) return null;
+        return { title: 'مساحة مضلع', value: num('arM2') + ' م² · ' + txt('arBreak') };
       },
       slope: function () {
-        return { title: 'تصحيح الميل', value: 'مائل ' + txt('slD') + ' · زاوية ' + txt('slA') + ' · ميل ' + txt('slP') };
+        if (!num('slD') || !num('slA')) return null;
+        return { title: 'تصحيح الميل', value: 'مائل ' + num('slD') + ' · زاوية ' + num('slA') + ' · ميل ' + txt('slP') };
       },
       units: function () {
         var from = document.getElementById('unFrom');
         var label = from && from.selectedIndex >= 0 ? from.options[from.selectedIndex].text : '';
         var first = document.querySelector('#unOut .u');
-        return { title: 'تحويل وحدات', value: txt('unVal') + ' ' + label + (first ? ' → ' + first.textContent.replace(/\s+/g, ' ').trim() : '') };
+        if (!num('unVal') || !first) return null;
+        return { title: 'تحويل وحدات', value: num('unVal') + ' ' + label + ' → ' + first.textContent.replace(/\s+/g, ' ').trim() };
       }
     };
 
@@ -81,15 +89,17 @@
     Object.keys(builders).forEach(function (key) {
       var sec = document.getElementById(key);
       if (!sec || sec.querySelector('.savebtn')) return;
-      var results = sec.querySelectorAll('.results');
-      if (!results.length) return;
-      var last = results[results.length - 1];
+      var host = null;
+      var res = sec.querySelectorAll('.results');
+      if (res.length) host = res[res.length - 1];
+      if (!host) host = sec.querySelector('.units') || sec.querySelector('.fields');
+      if (!host) return;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-ghost savebtn';
       btn.setAttribute('data-save', key);
       btn.textContent = 'احفظ النتيجة';
-      last.parentNode.insertBefore(btn, last.nextSibling);
+      host.parentNode.insertBefore(btn, host.nextSibling);
     });
 
     [].forEach.call(document.querySelectorAll('.savebtn'), function (btn) {
@@ -97,7 +107,7 @@
         var b = builders[btn.getAttribute('data-save')];
         if (!b) return;
         var item = b();
-        if (!item || !item.value || item.value.indexOf('—') === 0) {
+        if (!item || !item.value || !item.value.trim()) {
           btn.textContent = 'احسب الأول';
           setTimeout(function () { btn.textContent = 'احفظ النتيجة'; }, 1600);
           return;
