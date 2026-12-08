@@ -73,8 +73,9 @@
         return { title: 'مقياس الرسم', value: '1:' + num('scN') + ' · ' + txt('scMap') + ' سم على الخريطة = ' + num('scM') + ' على الأرض' };
       },
       area: function () {
-        if (!num('arM2')) return null;
-        return { title: 'مساحة مضلع', value: num('arM2') + ' م² · ' + txt('arBreak') };
+        var a2 = num('arM2');
+        if (!a2) return null;
+        return { title: 'مساحة مضلع', value: (a2.indexOf('م²') === -1 ? a2 + ' م²' : a2) + ' · ' + txt('arBreak') };
       },
       slope: function () {
         if (!num('slD') || !num('slA')) return null;
