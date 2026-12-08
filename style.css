@@ -521,7 +521,7 @@ html[data-theme=light] .srcpart{color:#0e7490;border-color:#0e7490}
 .bottomnav{padding-left:2px;padding-right:2px}
 
 /* ---- زرار البوت العائم ---- */
-.fab-bot{position:fixed;left:16px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:75;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#c8f751 0%,#8cecaa 46%,#3ddad7 100%);color:#08111a;border:1px solid rgba(255,255,255,.34);box-shadow:0 10px 28px rgba(61,218,215,.34),0 4px 12px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .16s ease}
+.fab-bot{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:75;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#c8f751 0%,#8cecaa 46%,#3ddad7 100%);color:#08111a;border:1px solid rgba(255,255,255,.34);box-shadow:0 10px 28px rgba(61,218,215,.34),0 4px 12px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .16s ease}
 .fab-bot svg{width:27px;height:27px;transform:translateX(1px)}
 .fab-bot:active{transform:scale(.93)}
 @media(min-width:900px){.fab-bot{display:none}}
