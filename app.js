@@ -17,6 +17,7 @@
     function match(c, f) {
       if (f === 'all') return true;
       if (f === 'cert') return c.getAttribute('data-cert') === '1' || !!c.querySelector('.tag.cert');
+      if (f === 'youtube') return c.getAttribute('data-yt') === '1';
       if (c.getAttribute('data-type') === f) return true;
       return c.getAttribute('data-price') === f || c.getAttribute('data-lang') === f;
     }

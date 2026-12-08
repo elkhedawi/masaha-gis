@@ -54,7 +54,15 @@
           window.MG.setDone(id, !window.MG.isDone(id), btn.getAttribute('data-title'));
           paint();
         });
-        c.appendChild(btn);
+        var row = c.querySelector('.crow');
+        if (!row) {
+          row = document.createElement('div');
+          row.className = 'crow';
+          var go = c.querySelector('a.go');
+          if (go && go.parentNode) { go.parentNode.insertBefore(row, go); row.appendChild(go); }
+          else { c.appendChild(row); }
+        }
+        row.appendChild(btn);
       });
       paint();
     }
