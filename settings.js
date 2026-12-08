@@ -177,21 +177,26 @@
     updMsg.className = 'hint' + (cls || '');
   }
   function dlLabel(msg) { if (btnDlUpd) btnDlUpd.textContent = msg; }
+  var _prevUpd = window.MasahaUpd || {};
   window.MasahaUpd = {
     progress: function (pct) {
+      if (_prevUpd.progress) _prevUpd.progress(pct);
       dlLabel(t('بيتنزّل… ') + pct + '%');
       dlSay(t('بيتنزّل التحديث… ') + pct + '%');
     },
     installing: function () {
+      if (_prevUpd.installing) _prevUpd.installing();
       dlLabel(t('فتح المثبّت'));
       dlSay(t('خلص التنزيل — كمّل التثبيت من النافذة اللي فتحت.'), ' ok-msg');
     },
     needPermission: function () {
+      if (_prevUpd.needPermission) _prevUpd.needPermission();
       dlLabel(t('اسمح بالتثبيت'));
       if (btnDlUpd) btnDlUpd.setAttribute('data-perm', '1');
       dlSay(t('محتاج تسمح للتطبيق إنه يثبّت: اضغط «اسمح بالتثبيت» وبعدها جرّب تاني.'), ' warn-msg');
     },
     fail: function () {
+      if (_prevUpd.fail) _prevUpd.fail();
       dlLabel(t('جرّب تاني'));
       dlSay(t('التنزيل فشل. اتأكد من النت وجرّب تاني.'), ' warn-msg');
     }
@@ -224,7 +229,7 @@
   }
 
   // ---- رقم الإصدار في «عن التطبيق»: من التطبيق نفسه، وإلا نسخة الموقع ----
-  var SITE_VER = '1.3.7';
+  var SITE_VER = '1.3.8';
   var appVerEl = document.getElementById('appVer');
   if (appVerEl) {
     var vNow = '';
