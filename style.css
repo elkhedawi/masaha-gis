@@ -281,3 +281,12 @@ input[type=file]{padding:10px;font-size:12.5px;color:#c3ccd8}
 .tl2-list span:not(:last-child)::after{content:"·";color:var(--cyan);margin:0 10px;font-weight:800}
 .ttile{grid-column:span 2}.ttile:nth-child(n+4){grid-column:span 3}
 .cbtns{flex-wrap:nowrap;gap:8px}.cbtn{flex:1;justify-content:center;padding:10px 6px;font-size:13px;gap:6px}
+
+/* ===== world map (Leaflet) ===== */
+#map{height:340px;border-radius:16px;overflow:hidden;border:1px solid var(--line2);margin-top:12px;background:#0a0d13;z-index:0}
+#map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.95) saturate(.7)}
+#map .leaflet-container{background:#0a0d13;font-family:inherit}
+#map .leaflet-control-attribution{background:rgba(7,8,12,.75);color:#8b97a8;font-size:10px}
+#map .leaflet-control-attribution a{color:#9fb0c2}
+#map .leaflet-bar a{background:#121823;color:#dfe6ef;border-bottom-color:#232b38}
+#map .leaflet-tooltip{background:#121823;color:#dfe6ef;border-color:#232b38}
