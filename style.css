@@ -554,3 +554,14 @@ html[data-theme="light"] .set-row b{color:#0f172a}
 
 .seg.seg3 button{font-size:12.5px;gap:5px;padding:10px 4px}
 .seg.seg3 button svg{width:16px;height:16px}
+
+/* ---- كارت الملف الشخصي في الإعدادات ---- */
+a.set-card{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;transition:border-color .16s ease,transform .12s ease}
+a.set-card .tool-head{flex:1}
+a.set-card:hover{border-color:#2a3648}
+a.set-card:active{transform:scale(.99)}
+.set-chev{display:flex;align-items:center;color:#6f7c8d;flex:0 0 auto}
+a.set-card:hover .set-chev{color:#c8f751}
+html[data-theme="light"] a.set-card:hover{border-color:#c3cede}
+html[data-theme="light"] .set-chev{color:#8b97a8}
+html[data-theme="light"] a.set-card:hover .set-chev{color:#4d7c0f}
