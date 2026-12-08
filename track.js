@@ -57,7 +57,11 @@
 
     function txt(id) {
       var el = document.getElementById(id);
-      return el ? el.textContent.trim() : '';
+      if (!el) return '';
+      if (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA') {
+        return String(el.value == null ? '' : el.value).trim();
+      }
+      return String(el.textContent == null ? '' : el.textContent).trim();
     }
     function num(id) {
       var t = txt(id);
