@@ -9,11 +9,26 @@
     });
   }
 
-  /* فلتر الكورسات والمصادر */
+  /* فلتر الكورسات + بحث حي في كل الكورسات */
   var fb = document.getElementById('filters');
-  if (fb) {
+  var qEl = document.getElementById('cQ');
+  if (fb || qEl) {
     var cards = [].slice.call(document.querySelectorAll('.course'));
-    var btns = [].slice.call(fb.querySelectorAll('.fbtn'));
+    var btns = fb ? [].slice.call(fb.querySelectorAll('.fbtn')) : [];
+    var qnEl = document.getElementById('cQn');
+    var qxEl = document.getElementById('cQx');
+    var curF = 'all';
+    function isEn() {
+      try { if (localStorage.getItem('masaha.lang') === 'en') return true; } catch (e) {}
+      return (document.documentElement.getAttribute('lang') || 'ar').indexOf('en') === 0;
+    }
+    function norm(v) {
+      return String(v == null ? '' : v).toLowerCase()
+        .replace(/[\u0640\u064B-\u0652\u0670]/g, '')
+        .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+        .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+        .replace(/\s+/g, ' ').trim();
+    }
     function match(c, f) {
       if (f === 'all') return true;
       if (f === 'cert') return c.getAttribute('data-cert') === '1' || !!c.querySelector('.tag.cert');
@@ -21,24 +36,57 @@
       if (c.getAttribute('data-type') === f) return true;
       return c.getAttribute('data-price') === f || c.getAttribute('data-lang') === f;
     }
-    btns.forEach(function (b) {
-      var f = b.getAttribute('data-f');
-      var n = cards.filter(function (c) { return match(c, f); }).length;
-      var cnt = b.querySelector('.cnt');
-      if (cnt) cnt.textContent = n;
-    });
-    fb.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('.fbtn') : null;
-      if (!b) return;
-      btns.forEach(function (x) { x.classList.remove('on'); });
-      b.classList.add('on');
-      var f = b.getAttribute('data-f');
-      cards.forEach(function (c) { c.style.display = match(c, f) ? '' : 'none'; });
+    function cardText(c) {
+      if (c.__q == null) {
+        var parts = [];
+        var h = c.querySelector('h3'); if (h) parts.push(h.textContent);
+        var p = c.querySelector('.plat'); if (p) parts.push(p.textContent);
+        [].forEach.call(c.querySelectorAll('.tag'), function (t) { parts.push(t.textContent); });
+        c.__q = norm(parts.join(' '));
+      }
+      return c.__q;
+    }
+    function apply() {
+      var q = norm(qEl ? qEl.value : '');
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = match(c, curF) && (!q || cardText(c).indexOf(q) > -1);
+        c.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
       [].forEach.call(document.querySelectorAll('.cgroup'), function (g) {
         var any = [].some.call(g.querySelectorAll('.course'), function (c) { return c.style.display !== 'none'; });
         g.style.display = any ? '' : 'none';
       });
-    });
+      if (qnEl) {
+        if (q) { qnEl.hidden = false; qnEl.textContent = isEn() ? (shown + (shown === 1 ? ' result' : ' results')) : (shown + ' نتيجة'); }
+        else { qnEl.hidden = true; qnEl.textContent = ''; }
+      }
+      if (qxEl) qxEl.hidden = !q;
+    }
+    if (btns.length) {
+      btns.forEach(function (b) {
+        var f = b.getAttribute('data-f');
+        var n = cards.filter(function (c) { return match(c, f); }).length;
+        var cnt = b.querySelector('.cnt');
+        if (cnt) cnt.textContent = n;
+      });
+      fb.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.fbtn') : null;
+        if (!b) return;
+        btns.forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        curF = b.getAttribute('data-f');
+        apply();
+      });
+    }
+    if (qEl) {
+      qEl.addEventListener('input', apply);
+      qEl.addEventListener('search', apply);
+      if (qxEl) qxEl.addEventListener('click', function () { qEl.value = ''; apply(); qEl.focus(); });
+    }
+    window.addEventListener('masaha-lang', apply);
+    apply();
   }
 
   var C = window.Calc;

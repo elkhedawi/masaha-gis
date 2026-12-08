@@ -229,7 +229,7 @@
   }
 
   // ---- رقم الإصدار في «عن التطبيق»: من التطبيق نفسه، وإلا نسخة الموقع ----
-  var SITE_VER = '1.4.2';
+  var SITE_VER = '1.4.3';
   var appVerEl = document.getElementById('appVer');
   if (appVerEl) {
     var vNow = '';

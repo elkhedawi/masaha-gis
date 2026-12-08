@@ -23,4 +23,33 @@
     tab('settings.html', 'gear', 'الإعدادات', P === 'settings') +
     '</nav>';
   document.body.insertAdjacentHTML('beforeend', nav);
+
+  /* استجابة فورية عند أول لمسة + تحميل مسبق للصفحات */
+  function prefetch(href) {
+    try {
+      if (!href || href.charAt(0) === '#' || document.querySelector('link[rel="prefetch"][href="' + href + '"]')) return;
+      var l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = href;
+      document.head.appendChild(l);
+    } catch (e) {}
+  }
+  function clearPress() {
+    [].forEach.call(document.querySelectorAll('.bnav .press'), function (a) { a.classList.remove('press'); });
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.bnav a') : null;
+    if (!a) return;
+    clearPress();
+    a.classList.add('press');
+    prefetch(a.getAttribute('href'));
+  }, { passive: true });
+  document.addEventListener('pointerup', clearPress, { passive: true });
+  document.addEventListener('pointercancel', clearPress, { passive: true });
+  document.addEventListener('scroll', clearPress, { passive: true });
+  (function idle(fn) {
+    return window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1500);
+  })(function () {
+    [].forEach.call(document.querySelectorAll('.bnav a'), function (a) { prefetch(a.getAttribute('href')); });
+  });
 })();

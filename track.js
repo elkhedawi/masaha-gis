@@ -119,6 +119,24 @@
       host.parentNode.insertBefore(btn, host.nextSibling);
     });
 
+    // صف أزرار تحت كل كارت أداة: الأساسي في الأول (يمين) والثانوي في الآخر (شمال)
+    [].forEach.call(document.querySelectorAll('section.tool'), function (sec) {
+      var calcs = sec.querySelectorAll('.btn-calc');
+      var save = sec.querySelector('.savebtn');
+      if (!calcs.length && !save) return;
+      var row = sec.querySelector('.crow');
+      if (!row) {
+        row = document.createElement('div');
+        row.className = 'crow';
+        var lastHint = null;
+        [].forEach.call(sec.children, function (el) { if (el.classList && el.classList.contains('hint')) lastHint = el; });
+        if (lastHint) sec.insertBefore(row, lastHint); else sec.appendChild(row);
+      }
+      var calc = calcs.length ? calcs[calcs.length - 1] : null;
+      if (calc && calc.parentNode !== row) row.appendChild(calc);
+      if (save && save.parentNode !== row) row.appendChild(save);
+    });
+
     [].forEach.call(document.querySelectorAll('.savebtn'), function (btn) {
       btn.addEventListener('click', function () {
         var b = builders[btn.getAttribute('data-save')];

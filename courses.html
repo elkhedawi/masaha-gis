@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07080c">
 <title>الكورسات — مساحة | GIS</title>
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 <script src="i18n.js?v=27"></script>
 </head>
 <body data-page="courses">
@@ -47,6 +47,12 @@
 
     <div id="courseProg"></div>
 
+    <div class="csearch" id="cSearch">
+      <svg class="csi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+      <input id="cQ" class="cq" type="search" autocomplete="off" placeholder="ابحث في الكورسات: الاسم أو القناة أو التاج…" aria-label="بحث في الكورسات">
+      <button id="cQx" class="cqx" type="button" aria-label="مسح البحث" hidden>&times;</button>
+    </div>
+    <p class="cqn" id="cQn" hidden></p>
     <section class="cgroup">
       <h2 class="sec-title">كورسات مرتبة</h2>
     <div class="courses" id="courses">
@@ -292,20 +298,13 @@
       </div>
     </section>
 
-    <h2 class="sec-title">إيه الناقص في السوق</h2>
-    <div class="courses">
-      <div class="gapcard"><h4>مقياس الرسم والكارتوجرافيا</h4><p>مفيش كورس عربي مستقل، بيتشرح جوه كورسات تانية كجزء صغير.</p></div>
-      <div class="gapcard"><h4>GIS ميداني وتحويل الإحداثيات المصرية</h4><p>Field Maps و Collector وتحويل الإحداثيات المصرية: مفيش محتوى عربي خالص.</p></div>
-      <div class="gapcard"><h4>المساحة العملية</h4><p>المجاني قليل، والباقي مدفوع على أوديمي وإدريسي أكاديمي ومراكز التدريب.</p></div>
-    </div>
-    <p class="hint" style="margin-top:14px">ملاحظة: محتوى GeoSteps مجاني بعد التسجيل، لكن في تعليقات طلاب بتقول إن المحاضرات مقفولة، فجرّبه بنفسك الأول.<br>مصادر «no3many-gis»: لينك NASA ARSET القديم بقى بيحوّل لمكان تاني، فحطينا اللينك الجديد على EarthData. الـ11 مصدر اتأكدنا إن كل لينكاتهم شغالة (8 ديسمبر 2026).</p>
-    <div class="copyright">حقوق النشر محفوظة بواسطة المهندس/ سيف احمد التهامي</div>
+    
   
     <section class="cgroup" id="ytSec">
       <h2 class="sec-title">كورسات من قنوات يوتيوب</h2>
       <p class="ytnote">قوائم تشغيل حقيقية من قنوات مساحة وخرائط وGIS عربية — كل كارت بيفتح القائمة على القناة نفسها.</p>
     <div class="cgroup ytgroup">
-      <div class="cghead"><b>GIS 4 YOU</b><a href="https://www.youtube.com/@gis4you" target="_blank" rel="noopener">@gis4you على يوتيوب</a><span class="cgcnt">43 قائمة</span></div>
+      <div class="cghead"><b>GIS 4 YOU</b><a href="https://www.youtube.com/@gis4you" target="_blank" rel="noopener">@gis4you على يوتيوب</a><span class="cgcnt">41 قائمة</span></div>
       <div class="courses">
         <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
           <h3>قبل البرامج | حكايات التفكير المكاني قبل الكمبيوتر</h3>
@@ -324,12 +323,6 @@
           <div class="plat">GIS 4 YOU — @gis4you</div>
           <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
           <a class="go" href="https://www.youtube.com/playlist?list=PLZrsNCb5tP7Q" target="_blank" rel="noopener">افتح الكورس ←</a>
-        </article>
-        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
-          <h3>النمذجة المكانية - Spatial Modeling In ArcGIS Pro</h3>
-          <div class="plat">GIS 4 YOU — @gis4you</div>
-          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
-          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG29dLLVeFokk6QOFydkfxyn" target="_blank" rel="noopener">افتح الكورس ←</a>
         </article>
         <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
           <h3>دروس تطبيقية متنوعة - ArcGIS Pro</h3>
@@ -420,12 +413,6 @@
           <div class="plat">GIS 4 YOU — @gis4you</div>
           <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
           <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG3RZOZgJydJXneLRiFdPdHo" target="_blank" rel="noopener">افتح الكورس ←</a>
-        </article>
-        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
-          <h3>دورة برنامج ArcGIS Pro من البداية للاحتراف</h3>
-          <div class="plat">GIS 4 YOU — @gis4you</div>
-          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
-          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1kDx2UU1oKaFZRaLJn9xqv" target="_blank" rel="noopener">افتح الكورس ←</a>
         </article>
         <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
           <h3>دروس تطبيقية متنوعة QGIS</h3>
@@ -919,16 +906,17 @@
       </div>
     </div>
     </section>
+    <div class="copyright">حقوق النشر محفوظة بواسطة المهندس/ سيف احمد التهامي</div>
 </div>
 </main>
 
 <a class="fab-bot" href="bot.html" aria-label="البوت" title="البوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="7.6" width="14.8" height="12" rx="4.2"/><path d="M12 7.6V5.4"/><circle cx="12" cy="3.7" r="1.7" fill="currentColor" stroke="none"/><path d="M4.6 11.6v3.2M19.4 11.6v3.2"/><circle cx="9.5" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><path d="M9.7 16.6c.6.65 1.4 1 2.3 1s1.7-.35 2.3-1"/></svg></a>
-<script src="nav.js?v=3"></script>
+<script src="nav.js?v=4"></script>
 <script src="courses-data.js?v=2"></script>
 <script src="store.js?v=4"></script>
-<script src="track.js?v=5"></script>
+<script src="track.js?v=6"></script>
 <script src="upd.js?v=2"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script src="chatpanel.js?v=3"></script>
 <script src="dhikr.js?v=1"></script>
 </body>
