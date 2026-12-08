@@ -5,7 +5,8 @@
   var API = 'https://api.github.com/repos/elkhedawi/masaha-gis/releases/latest';
   var DL = 'https://github.com/elkhedawi/masaha-gis/releases/latest/download/masaha-gis.apk';
   var K_TIME = 'msh_upd_t', K_NEW = 'msh_upd_n', K_SNOOZE = 'msh_upd_s';
-  var CHECK_EVERY = 6 * 3600 * 1000;   // 6 ساعات
+  var CHECK_EVERY = 2 * 60 * 1000;      // فرق دقيقتين بين أي محاولتين
+  var CHECK_RESUME = 5 * 60 * 1000;     // مع كل رجوع للتطبيق بعد 5 دقايق
   var SNOOZE_FOR = 12 * 3600 * 1000;   // «بعدين» تخفيه 12 ساعة
 
   function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -107,6 +108,8 @@
 
   function check() {
     if (!window.fetch) return;
+    var cur = installed();
+    if (!cur) return;            // في المتصفح مفيش نسخة مثبّتة، مفيش بانر
     set(K_TIME, String(Date.now()));
     fetch(API, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { return r.json(); })
@@ -119,12 +122,21 @@
       .catch(function () { });
   }
 
+  function shouldCheck(gap) {
+    var last = parseInt(g(K_TIME) || '0', 10) || 0;
+    return (Date.now() - last) > gap;
+  }
+
   function boot() {
     var tag = g(K_NEW) || '';
     var cur = installed();
     if (tag && cur && newer(tag, cur)) show(tag);
-    var last = parseInt(g(K_TIME) || '0', 10) || 0;
-    if (Date.now() - last > CHECK_EVERY) check();
+    // كل فتحة للتطبيق بتسأل من جديد (بحد أدنى دقيقتين بين أي محاولتين)
+    if (shouldCheck(CHECK_EVERY)) check();
+    // ولما يرجع للتطبيق بعد فترة، بنسأل تاني
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && shouldCheck(CHECK_RESUME)) check();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

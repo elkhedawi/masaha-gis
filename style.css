@@ -705,3 +705,25 @@ html[data-theme="light"] .cmin:active,html[data-theme="light"] .cclose:active{ba
 html[data-theme="light"] .cpanel-wrap.min .cmini{background:rgba(255,255,255,.98);border-color:#cfe3a8}
 html[data-theme="light"] .cmini-txt b{color:#121a26}
 html[data-theme="light"] .cmini-txt i{color:#5a6678}
+
+
+/* الكورة الأرضية في الهيرو (سلكية 3D بتلف ببطء) */
+.globe3d{position:relative;width:280px;height:280px;perspective:900px;margin:0 auto}
+.gglow{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle,rgba(200,247,81,.15),rgba(200,247,81,0) 70%)}
+.gsphere{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(200,247,81,.12),rgba(7,8,12,0) 64%);box-shadow:inset 0 0 60px rgba(200,247,81,.07)}
+.gspin{position:absolute;inset:0;transform-style:preserve-3d;animation:gspin 60s linear infinite;will-change:transform}
+.gmer{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(200,247,81,.34);transform:rotateY(var(--a))}
+.glat{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(61,218,215,.28);transform:translate(-50%,-50%) rotateX(90deg) translateZ(var(--z))}
+.gnode{position:absolute;width:7px;height:7px;border-radius:50%;background:#c8f751;box-shadow:0 0 0 4px rgba(200,247,81,.16)}
+.gnode.cy{background:#3ddad7;box-shadow:0 0 0 4px rgba(61,218,215,.16)}
+.gcap{display:block;text-align:center;font-size:10px;letter-spacing:1px;color:#4f5a68;margin-top:10px;font-family:Tajawal,sans-serif}
+@keyframes gspin{to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion: reduce){.gspin{animation:none}}
+.globe-bg{display:none}
+@media(min-width:761px){.hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center}}
+@media(max-width:760px){
+  .stats{position:relative}
+  .stats>.stat{position:relative;z-index:1}
+  .globe-bg{display:block;position:absolute;left:50%;top:calc(50% - 35px);transform:translate(-50%,-50%);width:230px;height:230px;opacity:.62;pointer-events:none;z-index:0}
+  .globe-bg .globe3d{width:230px;height:230px;margin:0}
+}
