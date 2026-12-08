@@ -12,19 +12,32 @@
   ready(function () {
     var box = el('map');
     if (!box) return;
+    if (!box.offsetHeight || box.offsetHeight < 80) box.style.height = '340px';
+    var NET = 'الخريطة محتاجة اتصال بالإنترنت عشان تحمّل بلاطات OpenStreetMap. جرّب تحدّث الصفحة.';
+    function fallback() {
+      if (box.querySelector('.map-fallback')) return;
+      var d = document.createElement('div');
+      d.className = 'map-fallback';
+      d.textContent = NET;
+      box.appendChild(d);
+    }
     if (!window.L || !window.MGMaps) {
       var hint = el('mapHint');
-      if (hint) hint.textContent = 'الخريطة محتاجة اتصال بالإنترنت عشان تحمّل بلاطات OpenStreetMap. جرّب تحدّث الصفحة.';
+      if (hint) hint.textContent = NET;
+      fallback();
       return;
     }
 
     var map = L.map(box, { zoomControl: true, worldCopyJump: true, attributionControl: true })
       .setView([27, 30], 3);
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(map);
+    var tilesOk = false;
+    tiles.on('tileload', function () { tilesOk = true; });
+    setTimeout(function () { if (!tilesOk) fallback(); }, 7000);
 
     var pickMark = null, utmMark = null, pick = null;
     var info = el('mapInfo'), hint = el('mapHint');
@@ -52,7 +65,8 @@
       if (zoom) map.setView([lat, lon], zoom);
     }
 
-    map.on('click', function (e) { setPick(e.latlng.lat, e.latlng.lng, 0); });
+    window.__wm = { map: map, mode: 'pick' };
+    map.on('click', function (e) { if (window.__wm.mode !== 'pick') return; setPick(e.latlng.lat, e.latlng.lng, 0); });
 
     var toUtm = el('mapToUtm');
     if (toUtm) toUtm.addEventListener('click', function () {
