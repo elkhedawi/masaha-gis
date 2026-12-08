@@ -724,9 +724,78 @@ html[data-theme="light"] .cmini-txt i{color:#5a6678}
 @media(max-width:760px){
   .stats{position:relative}
   .stats>.stat{position:relative;z-index:1}
-  .globe-bg{display:block;position:absolute;left:50%;top:calc(50% - 35px);transform:translate(-50%,-50%);width:230px;height:230px;opacity:.62;pointer-events:none;z-index:0}
+  .globe-bg{display:block;position:absolute;left:50%;top:calc(50% - 52px);transform:translate(-50%,-50%);width:230px;height:230px;opacity:.62;pointer-events:none;z-index:0}
   .globe-bg .globe3d{width:230px;height:230px;margin:0}
 }
 
 .cchips{scrollbar-width:none}
 .cchips::-webkit-scrollbar{display:none}
+
+/* ===== وضع النهار: جلوب باالوان غامقة تبان بوضوح على الخلفية الفاتحة ===== */
+html[data-theme="light"] .gglow{background:radial-gradient(circle,rgba(63,122,10,.20),rgba(63,122,10,0) 70%)}
+html[data-theme="light"] .gsphere{background:radial-gradient(circle at 32% 26%,rgba(63,122,10,.16),rgba(255,255,255,0) 66%);box-shadow:inset 0 0 60px rgba(63,122,10,.10)}
+html[data-theme="light"] .gmer{border-color:rgba(30,62,6,.62)}
+html[data-theme="light"] .glat{border-color:rgba(11,96,120,.50)}
+html[data-theme="light"] .gnode{background:#3f7a0a;box-shadow:0 0 0 4px rgba(63,122,10,.16)}
+html[data-theme="light"] .gnode.cy{background:#0e7490;box-shadow:0 0 0 4px rgba(14,116,144,.16)}
+html[data-theme="light"] .gcap{color:#54617a}
+html[data-theme="light"] .globe-bg{opacity:.85}
+
+/* ===== سطر الإحداثيات: مايتقطعش على عرض الموبايل ===== */
+.coordline{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.coordline>span{min-width:0;white-space:nowrap}
+.stats{min-width:0}
+.stat{min-width:0;flex:1 1 0}
+.stat span{overflow-wrap:anywhere}
+
+/* ===== بانر «فيه إصدار جديد» في وضع النهار ===== */
+html[data-theme="light"] .updbar{background:#ffffff;border:1px solid #b9d97e;box-shadow:0 12px 28px rgba(15,23,42,.14)}
+html[data-theme="light"] .updbar .updico{background:rgba(63,122,10,.11);color:#3f7a0a}
+html[data-theme="light"] .updbar .updtxt b{color:#121a26}
+html[data-theme="light"] .updbar .updtxt span{color:#556074}
+html[data-theme="light"] .updbar .btn-ghost{background:#f2f5f9;border:1px solid #c3cddb;color:#1b2433;font-weight:700}
+html[data-theme="light"] .updbar .btn-ghost:hover{background:#e8edf5}
+html[data-theme="light"] .updbar .btn-calc{background:linear-gradient(180deg,#d8f78a,#b6ea55);color:#12200a;border:1px solid #9fd23f}
+
+/* ===== تذكير الذكر عند فتح التطبيق (كارت وسط الشاشة) ===== */
+.dhkwrap{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:20px;background:rgba(3,5,9,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .26s ease}
+.dhkwrap.on{opacity:1}
+.dhk{width:min(318px,calc(100vw - 44px));padding:26px 20px 20px;border-radius:24px;text-align:center;background:linear-gradient(180deg,#12161f 0%,#0a0d13 100%);border:1px solid rgba(200,247,81,.34);box-shadow:0 26px 64px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.07);font-family:Tajawal,sans-serif;transform:translateY(10px) scale(.97);transition:transform .28s cubic-bezier(.2,.9,.25,1)}
+.dhkwrap.on .dhk{transform:translateY(0) scale(1)}
+.dhk-orn{display:block;width:44px;height:2px;margin:0 auto 16px;border-radius:2px;background:linear-gradient(90deg,rgba(200,247,81,0),#c8f751,rgba(200,247,81,0))}
+.dhk-txt{display:block;font-size:21px;font-weight:800;line-height:1.55;color:#f2f7fb;letter-spacing:.3px}
+.dhk-ok{display:block;width:100%;margin:22px 0 0;padding:12px 14px;border-radius:14px;border:1px solid #9fd23f;background:linear-gradient(180deg,#d8f78a,#b6ea55);color:#12200a;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(182,234,85,.22)}
+.dhk-ok:active{transform:scale(.985)}
+html[data-theme="light"] .dhkwrap{background:rgba(23,34,52,.40)}
+html[data-theme="light"] .dhk{background:linear-gradient(180deg,#ffffff,#f7faf2);border:1px solid #d7e7b8;box-shadow:0 26px 60px rgba(15,23,42,.20),inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .dhk-orn{background:linear-gradient(90deg,rgba(77,124,15,0),#4d7c0f,rgba(77,124,15,0))}
+html[data-theme="light"] .dhk-txt{color:#121a26}
+@media (prefers-reduced-motion: reduce){.dhkwrap,.dhk{transition:none}}
+
+/* ===== صفوف الشرائح والكروت اللي بتتسحب أفقيًا: مافيش شريط تمرير مرسوم ===== */
+.cchips,.lvwrap,.filterbar,.chips,.chips-row,.cl-row,.fbar,.srow,.filters,.fbars,.tagrow,.cardrow{scrollbar-width:none;-ms-overflow-style:none;min-width:0}
+.cchips::-webkit-scrollbar,.lvwrap::-webkit-scrollbar,.filterbar::-webkit-scrollbar,.chips::-webkit-scrollbar,.chips-row::-webkit-scrollbar,.cl-row::-webkit-scrollbar,.fbar::-webkit-scrollbar,.srow::-webkit-scrollbar,.filters::-webkit-scrollbar,.fbars::-webkit-scrollbar,.tagrow::-webkit-scrollbar,.cardrow::-webkit-scrollbar{display:none;height:0;width:0}
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar:horizontal,body::-webkit-scrollbar:horizontal{height:0;display:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 12px;min-width:0;max-width:100%}
+.fbtn{flex:0 0 auto;max-width:100%}
+
+/* ===== صف أزرار كارت الكورس: «افتح الكورس» و«علّمه خلصته» جنب بعض ===== */
+.course{padding:15px 15px 13px;gap:8px}
+.course .crow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;width:100%}
+.course .crow .go,.course .crow .donebtn{margin:0;align-self:auto;border-radius:10px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2}
+.course .crow .go{display:inline-flex;align-items:center;gap:6px;border:1px solid #2a3542;color:var(--cyan);background:transparent;text-decoration:none}
+.course .crow .go:hover{background:rgba(61,218,215,.08)}
+.course .crow .donebtn{flex:0 0 auto;background:transparent;border:1px solid #2a3542;color:#9aa6b6}
+.course .crow .donebtn.on{background:rgba(200,247,81,.14);border-color:rgba(200,247,81,.5);color:#d8ff8a}
+html[data-theme="light"] .course .crow .go{border-color:#c3cddb;color:#0e7490}
+html[data-theme="light"] .course .crow .donebtn{border-color:#c3cddb;color:#5a6678}
+html[data-theme="light"] .course .crow .donebtn.on{background:#eef7dc;border-color:#a9d155;color:#2f5c07}
+/* قسم قنوات يوتيوب */
+.ytgroup{margin-top:6px}
+.ytgroup .cghead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px;font-size:13px}
+.ytgroup .cghead b{font-size:14.5px}
+.ytgroup .cghead a{color:var(--cyan);text-decoration:none;font-size:12px}
+.ytgroup .cghead .cgcnt{color:#7b8798;font-size:11.5px}
+.ytnote{font-size:12px;color:#8b97a8;margin:0 0 6px;line-height:1.6}
