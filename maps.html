@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#07080c">
 <title>الخرايط — مساحة | GIS</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body data-page="maps">
 <header class="site">
@@ -30,6 +31,24 @@
   <div class="wrap">
     <h1 class="pagetitle">الخرايط</h1>
     <p class="pagesub">تحويل إحداثيات وملفات خرائط من المتصفح على طول — من غير برامج ولا تسجيل. كل الحساب بيحصل على جهازك.</p>
+
+    <section class="tool" id="worldmap">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+        <div>
+          <h3>خريطة العالم التفاعلية</h3>
+          <p class="sub">دوس على أي حتة في الخريطة تجيب إحداثياتها، وتشوفها بمسقط UTM، وتحوّلها للحاسبة أو تعرض نقطة UTM على الخريطة.</p>
+        </div>
+      </div>
+      <div id="map"></div>
+      <p class="hint" id="mapHint">دوس على الخريطة عشان تختار نقطة. الخريطة من OpenStreetMap — بتظهر بثيم ليلي.</p>
+      <div class="results" id="mapInfo"></div>
+      <div class="btns" style="justify-content:flex-start;margin-top:10px">
+        <button class="btn-calc" id="mapToUtm" type="button">حوّل النقطة في الحاسبة</button>
+        <button class="btn-ghost" id="mapFromUtm" type="button">اعرض نتيجة UTM على الخريطة</button>
+        <button class="btn-ghost" id="mapGeo" type="button">موقعي الحالي</button>
+      </div>
+    </section>
 
     <section class="tool" id="utm">
       <div class="tool-head">
@@ -160,7 +179,9 @@
   <a class="bn on" href="maps.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>الخرايط</a>
   <a class="bn" href="about.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>عنّي</a>
 </nav>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="maps.js"></script>
+<script src="worldmap.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
