@@ -116,20 +116,39 @@
     newer: 'فيه تحديث جديد — اضغط «تحميل التحديث».',
     offline: 'مفيش نت دلوقتي، جرّب تاني.'
   };
+  var LBL = {
+    idle: 'اتأكد من التحديث', nover: 'اتأكد من التحديث', checking: 'بيدوّر…',
+    latest: 'إعادة الفحص', newer: 'إعادة الفحص', offline: 'جرّب تاني'
+  };
+  var CKEY = 'masaha.updcheck';
+  function cacheGet() {
+    try {
+      var o = JSON.parse(sessionStorage.getItem(CKEY) || 'null');
+      if (o && o.tag && (Date.now() - o.ts) < 600000) return o.tag;
+    } catch (e) {}
+    return '';
+  }
+  function cacheSet(tag) { try { sessionStorage.setItem(CKEY, JSON.stringify({ tag: tag, ts: Date.now() })); } catch (e) {} }
+
   function render() {
     if (curEl) curEl.textContent = installed || '—';
     show(newRow, !!latest);
     if (newEl) newEl.textContent = latest || '—';
     show(btnDlUpd, state === 'newer');
-    if (btnUpd) btnUpd.disabled = state === 'checking';
-    if (updMsg) { updMsg.textContent = state === 'idle' ? '' : t(MSG[state]); updMsg.hidden = state === 'idle'; }
+    if (btnUpd) {
+      btnUpd.disabled = state === 'checking';
+      btnUpd.textContent = t(LBL[state] || LBL.idle);
+    }
+    if (updMsg) {
+      updMsg.textContent = state === 'idle' ? '' : t(MSG[state]);
+      updMsg.hidden = state === 'idle';
+      updMsg.className = 'hint' + (state === 'latest' ? ' ok-msg' : state === 'newer' ? ' warn-msg' : '');
+    }
   }
-  render();
-  window.addEventListener('masaha-lang', render);
-
-  if (btnUpd) btnUpd.addEventListener('click', function () {
+  function check() {
     if (!installed) { state = 'nover'; render(); return; }
-    state = 'checking'; latest = ''; render();
+    if (state === 'checking') return;
+    state = 'checking'; render();
     var finished = false;
     var stop = function (next) { if (finished) return; finished = true; state = next; render(); };
     var timer = setTimeout(function () { stop('offline'); }, 12000);
@@ -140,10 +159,69 @@
         var tag = String((j && j.tag_name) || '').replace(/^v/, '');
         if (!tag) throw new Error('no tag');
         latest = tag;
+        cacheSet(tag);
         stop(cmpVer(tag, installed) > 0 ? 'newer' : 'latest');
       })
       .catch(function () { clearTimeout(timer); stop('offline'); });
+  }
+  render();
+  window.addEventListener('masaha-lang', render);
+  if (btnUpd) btnUpd.addEventListener('click', check);
+
+  // ---- تنزيل التحديث وتثبيته جوه التطبيق (1.3.5+) ----
+  var DLURL = 'https://github.com/elkhedawi/masaha-gis/releases/latest/download/masaha-gis.apk';
+  function dlSay(msg, cls) {
+    if (!updMsg) return;
+    updMsg.textContent = msg || '';
+    updMsg.hidden = !msg;
+    updMsg.className = 'hint' + (cls || '');
+  }
+  function dlLabel(msg) { if (btnDlUpd) btnDlUpd.textContent = msg; }
+  window.MasahaUpd = {
+    progress: function (pct) {
+      dlLabel(t('بيتنزّل… ') + pct + '%');
+      dlSay(t('بيتنزّل التحديث… ') + pct + '%');
+    },
+    installing: function () {
+      dlLabel(t('فتح المثبّت'));
+      dlSay(t('خلص التنزيل — كمّل التثبيت من النافذة اللي فتحت.'), ' ok-msg');
+    },
+    needPermission: function () {
+      dlLabel(t('اسمح بالتثبيت'));
+      if (btnDlUpd) btnDlUpd.setAttribute('data-perm', '1');
+      dlSay(t('محتاج تسمح للتطبيق إنه يثبّت: اضغط «اسمح بالتثبيت» وبعدها جرّب تاني.'), ' warn-msg');
+    },
+    fail: function () {
+      dlLabel(t('جرّب تاني'));
+      dlSay(t('التنزيل فشل. اتأكد من النت وجرّب تاني.'), ' warn-msg');
+    }
+  };
+  if (btnDlUpd) btnDlUpd.addEventListener('click', function (e) {
+    if (!APP || !APP.installUpdate) return;
+    e.preventDefault();
+    if (btnDlUpd.getAttribute('data-perm') === '1') {
+      btnDlUpd.removeAttribute('data-perm');
+      if (APP.openInstallSettings) APP.openInstallSettings();
+      dlLabel(t('تحميل التحديث'));
+      dlSay(t('بعد ما تسمح بالتثبيت، اضغط «تحميل التحديث» تاني.'));
+      return;
+    }
+    dlLabel(t('بيتنزّل… 0%'));
+    dlSay(t('بيبدأ التنزيل…'));
+    try { APP.installUpdate(DLURL); } catch (err) { dlSay(t('التنزيل فشل. جرّب تاني.'), ' warn-msg'); }
   });
+
+  // الفحص التلقائي عند فتح الإعدادات (بكاش 10 دقايق عشان مانضربش حدود GitHub)
+  if (installed) {
+    var cachedTag = cacheGet();
+    if (cachedTag) {
+      latest = cachedTag;
+      state = cmpVer(cachedTag, installed) > 0 ? 'newer' : 'latest';
+      render();
+    } else {
+      setTimeout(check, 500);
+    }
+  }
 
   // ---- نسخة احتياطية: كود أوفلاين جوه التطبيق بس ----
   show(document.getElementById('bakCard'), !!APP);
