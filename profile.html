@@ -28,30 +28,92 @@
 
 <main>
   <div class="wrap">
-    <div class="soon-wrap">
-      <div class="bigico"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></div>
-      <h1>الملف الشخصي</h1>
-      <p>تقدّمك في الكورسات وشهاداتك ومحفوظاتك من الأدوات والملفات في مكان واحد.</p>
-      <ul class="soon-list">
-        <li>متابعة تقدّمك في كل كورس</li>
-        <li>شهاداتك وإنجازاتك</li>
-        <li>محفوظاتك من الأدوات والملفات</li>
-        <li>إعدادات اللغة والوضع الليلي</li>
-      </ul>
-      <div class="soon-note">قسم قيد التنفيذ — مش جاهز للنشر لسه</div>
-      <div class="btns" style="justify-content:center">
-        <a class="btn primary" href="tools.html">جرّب الأدوات دلوقتي</a>
-        <a class="btn ghost" href="index.html">رجوع للرئيسية</a>
-      </div>
-    </div>
+    <h1 class="pagetitle">الملف الشخصي</h1>
+    <p class="pagesub">تقدّمك في الكورسات، المحفوظات من الأدوات، وشهاداتك — كله متسجل على جهازك انت بس.</p>
 
-    <footer>
-      <div>تصميم المهندس/ سيف احمد التهامي · <b>01040397112</b></div>
-      <div class="fl">
-        <span>مساحة | GIS — نسخة أولى</span>
-        <a class="fb" href="https://www.facebook.com/share/1DzHV7n8tY/" target="_blank" rel="noopener">فيسبوك</a>
+    <section class="tool" id="me">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></div>
+        <div>
+          <h3>بياناتك</h3>
+          <p class="sub">الاسم ده بيظهر في الملف بس — مفيش حساب ولا تسجيل دخول.</p>
+        </div>
       </div>
-    </footer>
+      <div class="fields" style="grid-template-columns:1fr">
+        <label class="f"><span>الاسم</span><input id="profName" type="text" placeholder="اكتب اسمك"></label>
+      </div>
+      <p class="hint" id="profStore">التقدّم والمحفوظات بيتخزنوا في المتصفح على جهازك. لو مسحت بيانات المتصفح أو غيّرت الجهاز، بيبدأ من جديد.</p>
+    </section>
+
+    <section class="tool" id="prog">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 4-6"/></svg></div>
+        <div>
+          <h3>متابعة التقدّم في الكورسات</h3>
+          <p class="sub">علّم على أي كورس خلّصته من صفحة الكورسات، والعدّاد هنا بيتحدّث لوحده.</p>
+        </div>
+      </div>
+      <div id="profProg"></div>
+      <div id="profDone"></div>
+      <p class="hint">العدّاد على 18 كورس — نفس الكورسات اللي في صفحة الكورسات.</p>
+    </section>
+
+    <section class="tool" id="saved">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div>
+        <div>
+          <h3>المحفوظات من الأدوات</h3>
+          <p class="sub">أي نتيجة بتحسبها في صفحة الأدوات وتدوس «احفظ النتيجة» بتظهر هنا بمعطياتها.</p>
+        </div>
+      </div>
+      <div id="profSaved"></div>
+    </section>
+
+    <section class="tool" id="badges">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg></div>
+        <div>
+          <h3>الشهادات والإنجازات</h3>
+          <p class="sub">شارات بتتفتح لما تخلّص عدد كورسات معيّن.</p>
+        </div>
+      </div>
+      <div id="profBadges"></div>
+      <p class="hint">الشارات دي تقدّمك انت جوه الموقع. الشهادة الرسمية بتطلع من منصة الكورس نفسها، ومش الموقع بيصدرها.</p>
+    </section>
+
+    <section class="tool" id="settings">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+        <div>
+          <h3>الإعدادات</h3>
+          <p class="sub">تصفير التقدّم أو مسح المحفوظات — بيسألك قبل ما يمسح.</p>
+        </div>
+      </div>
+      <div class="btns" style="justify-content:flex-start">
+        <button class="btn-ghost" id="profReset" type="button">صفّر التقدّم</button>
+        <button class="btn-ghost" id="profClear" type="button">امسح المحفوظات</button>
+      </div>
+      <p class="hint">الوضع الليلي هو وضع الموقع الأساسي — مفيش وضع نهاري لسه. تبديل اللغة (عربي/إنجليزي) لسه قيد التجهيز، والموقع عربي بالكامل دلوقتي.</p>
+    </section>
+
+    <section class="tool" id="parked">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div>
+          <h3>اللي لسه قيد التجهيز</h3>
+          <p class="sub">مكتوب بصراحة بدل ما يطلع نصّه ناقص.</p>
+        </div>
+      </div>
+      <div class="gapcard" style="margin-bottom:10px">
+        <h4>الشهادات الرسمية</h4>
+        <p>الشهادة بتصدرها منصة الكورس نفسها (زي ما بتقول صفحة كل كورس). الموقع بيسجل إنك خلّصت ويفتح لك شارة، لكنه مش بيصدر شهادة باسمه.</p>
+      </div>
+      <div class="gapcard">
+        <h4>إعدادات اللغة والوضع الليلي</h4>
+        <p>الموقع مبني عربي RTL وبثيم ليلي ثابت. زرار تبديل اللغة محتاج نسخة إنجليزية كاملة من المحتوى، وده شغل لسه ما اتعملش — مش زرار بيفتح فراغ.</p>
+      </div>
+    </section>
+    <div class="copyright">حقوق النشر محفوظة بواسطة المهندس/ سيف احمد التهامي</div>
   </div>
 </main>
 
@@ -63,5 +125,8 @@
   <a class="bn" href="maps.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>الخرايط</a>
   <a class="bn" href="about.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>عنّي</a>
 </nav>
+<script src="store.js"></script>
+<script src="profile.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
