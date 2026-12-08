@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080c">
+<title>الأدوات — مساحة | GIS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="tools">
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m15 9-2.2 5.2L9 15l2.2-5.2z"/></svg></span>
+      <span>مساحة | GIS<small>منصة مهندسي المساحة والطلاب</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html">الكورسات</a>
+      <a href="tools.html" class="on">الأدوات</a>
+      <a href="bot.html">البوت</a>
+      <a href="maps.html">الخرايط</a>
+      <a href="about.html">عنّي</a>
+    </nav>
+    <a class="pf" href="profile.html" aria-label="الملف الشخصي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 class="pagetitle">الأدوات</h1>
+    <p class="pagesub">أربع حاسبات مساحة تشتغل على جهازك من غير إنترنت ولا حساب. النتيجة تظهر وأنت بتكتب.</p>
+
+    <!-- 1) مقياس الرسم -->
+    <section class="tool" id="scale" style="margin-top:16px">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 15 15 3l6 6L9 21z"/><path d="m7 11 2 2M10 8l2 2M13 5l2 2"/></svg></div>
+        <div>
+          <h3>حاسبة مقياس الرسم</h3>
+          <p class="sub">من المسافة على الخريطة للمسافة على الأرض، والعكس، وحساب المقياس من مسافتين.</p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <label class="f"><span>المسافة على الخريطة (سم)</span><input id="scMap" type="number" step="any" inputmode="decimal" value="12.5"></label>
+        <label class="f"><span>مقام المقياس 1 : N</span><input id="scN" type="number" step="any" inputmode="numeric" value="2500"></label>
+      </div>
+      <div class="results">
+        <div class="res"><span>المسافة على الأرض</span><b id="scM">—</b></div>
+        <div class="res"><span>بالكيلومتر</span><b id="scKm">—</b></div>
+      </div>
+
+      <p class="sub" style="margin-top:16px;color:#dfe6ef;font-weight:700;font-size:13px">العكس: عندك مسافة أرضية وعايز مسافتها على الخريطة</p>
+      <div class="fields">
+        <label class="f"><span>المسافة على الأرض (م)</span><input id="scGround" type="number" step="any" inputmode="decimal" value="312.5"></label>
+        <label class="f"><span>مقام المقياس 1 : N</span><input id="scN2" type="number" step="any" inputmode="numeric" value="2500"></label>
+      </div>
+      <div class="results">
+        <div class="res wide"><span>المسافة على الخريطة</span><b id="scCm">—</b></div>
+      </div>
+
+      <p class="sub" style="margin-top:16px;color:#dfe6ef;font-weight:700;font-size:13px">أو احسب المقياس نفسه من مسافتين</p>
+      <div class="fields">
+        <label class="f"><span>المسافة على الخريطة (سم)</span><input id="scMap2" type="number" step="any" inputmode="decimal" value="12.5"></label>
+        <label class="f"><span>المسافة على الأرض (م)</span><input id="scGround2" type="number" step="any" inputmode="decimal" value="312.5"></label>
+      </div>
+      <div class="results">
+        <div class="res wide"><span>المقياس</span><b id="scNOut">—</b></div>
+      </div>
+      <p class="hint">مثال: خريطة 1:2500 معناها كل 1 سم على الورق = 2500 سم = 25 متر على الأرض.</p>
+    </section>
+
+    <!-- 2) مساحة مضلع -->
+    <section class="tool" id="area">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 19h16M4 19V5"/><path d="m6 16 5-7 4 4 4-6"/></svg></div>
+        <div>
+          <h3>مساحة مضلع من إحداثيات</h3>
+          <p class="sub">الصق إحداثيات النقاط (E,N أو X,Y) والمساحة تطلع بالمتر والفدان والقيراط.</p>
+        </div>
+      </div>
+      <div class="fields" style="grid-template-columns:1fr">
+        <label class="f"><span>الإحداثيات — كل سطر نقطة: X ثم Y</span>
+          <textarea id="arPts" spellcheck="false">0,0
+70,0
+70,60
+0,60</textarea>
+        </label>
+      </div>
+      <button class="btn-calc" id="arCalc">احسب المساحة</button>
+      <button class="btn-ghost" id="arExample">مثال تاني (قطع ناقص)</button>
+      <div class="err" id="arErr"></div>
+      <div class="results">
+        <div class="res"><span>المساحة (م²)</span><b id="arM2">—</b></div>
+        <div class="res"><span>بالفدان</span><b id="arFed">—</b></div>
+        <div class="res"><span>بالهكتار</span><b id="arHa">—</b></div>
+        <div class="res"><span>بالإيكر</span><b id="arAcre">—</b></div>
+        <div class="res"><span>المحيط</span><b id="arPer">—</b></div>
+        <div class="res"><span>عدد النقاط</span><b id="arN">—</b></div>
+        <div class="res wide"><span>بالتفصيل المصري</span><b id="arBreak">—</b></div>
+        <div class="res wide"><span>مركز المضلع (Centroid)</span><b id="arCen">—</b></div>
+      </div>
+      <p class="hint">الفدان = 4200.83 م² · القيراط = 1/24 فدان = 175.03 م² · السهم = 1/24 قيراط = 7.29 م². تقدر تفصل بين X و Y بفاصلة أو مسافة أو Tab، والسطور اللي تبدأ بـ # بتتجاهل.</p>
+    </section>
+
+    <!-- 3) تصحيح الميل -->
+    <section class="tool" id="slope">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 19h18L3 7z"/><path d="M8 19v-4"/></svg></div>
+        <div>
+          <h3>تصحيح الميل</h3>
+          <p class="sub">من المسافة الأفقية والفرق الرأسي: المسافة المائلة والزاوية والنسبة والتصحيح.</p>
+        </div>
+      </div>
+      <div class="fields">
+        <label class="f"><span>المسافة الأفقية (م)</span><input id="slH" type="number" step="any" inputmode="decimal" value="120"></label>
+        <label class="f"><span>الفرق الرأسي (م)</span><input id="slV" type="number" step="any" inputmode="decimal" value="15"></label>
+      </div>
+      <div class="results">
+        <div class="res"><span>المسافة المائلة</span><b id="slD">—</b></div>
+        <div class="res"><span>زاوية الميل</span><b id="slA">—</b></div>
+        <div class="res"><span>الميل %</span><b id="slP">—</b></div>
+        <div class="res"><span>التصحيح (مائل − أفقي)</span><b id="slC">—</b></div>
+      </div>
+
+      <p class="sub" style="margin-top:16px;color:#dfe6ef;font-weight:700;font-size:13px">أو عندك المسافة المائلة والزاوية</p>
+      <div class="fields">
+        <label class="f"><span>المسافة المائلة (م)</span><input id="slD2" type="number" step="any" inputmode="decimal" value="100"></label>
+        <label class="f"><span>زاوية الميل (درجة)</span><input id="slA2" type="number" step="any" inputmode="decimal" value="30"></label>
+      </div>
+      <div class="results">
+        <div class="res"><span>المسافة الأفقية</span><b id="slH2">—</b></div>
+        <div class="res"><span>الفرق الرأسي</span><b id="slV2">—</b></div>
+      </div>
+      <p class="hint">تصحيح الميل = المسافة المائلة − المسافة الأفقية، وبيتطرح من المسافة المقيسة عشان تطلع المسافة الأفقية الصح.</p>
+    </section>
+
+    <!-- 4) تحويل وحدات -->
+    <section class="tool" id="units">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div>
+        <div>
+          <h3>تحويل وحدات المساحة والطول</h3>
+          <p class="sub">فدان، قيراط، سهم، هكتار، إيكر، متر وكيلومتر — وكمان وحدات الطول.</p>
+        </div>
+      </div>
+      <div class="fields">
+        <label class="f"><span>القيمة</span><input id="unVal" type="number" step="any" inputmode="decimal" value="1"></label>
+        <label class="f"><span>النوع</span>
+          <select id="unGroup">
+            <option value="area" selected>مساحة</option>
+            <option value="len">طول</option>
+          </select>
+        </label>
+      </div>
+      <div class="fields" style="grid-template-columns:1fr">
+        <label class="f"><span>من وحدة</span><select id="unFrom"></select></label>
+      </div>
+      <div class="units" id="unOut"></div>
+      <p class="hint">القيم المصرية المستخدمة: الفدان = 4200.83 م²، القيراط = 175.03 م²، السهم = 7.29 م²، القصبة = 3.55 م.</p>
+    </section>
+
+    <footer>
+      <div>تصميم المهندس/ سيف احمد التهامي · <b>01040397112</b></div>
+      <div class="fl">
+        <span>مساحة | GIS — نسخة أولى</span>
+        <a class="fb" href="https://www.facebook.com/share/1DzHV7n8tY/" target="_blank" rel="noopener">فيسبوك</a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<nav class="bottomnav">
+  <a class="bn" href="index.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+  <a class="bn" href="courses.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg>الكورسات</a>
+  <a class="bn on" href="tools.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 15 15 3l6 6L9 21z"/><path d="m7 11 2 2M10 8l2 2M13 5l2 2"/></svg>الأدوات</a>
+  <a class="bn" href="bot.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg>البوت</a>
+  <a class="bn" href="maps.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>الخرايط</a>
+  <a class="bn" href="about.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>عنّي</a>
+</nav>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
