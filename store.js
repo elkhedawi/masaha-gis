@@ -3,6 +3,7 @@
   var K_DONE = 'mg.courses.done';
   var K_SAVED = 'mg.tools.saved';
   var K_NAME = 'mg.profile.name';
+  var K_CTOTAL = 'mg.courses.total';
 
   function read(key, fallback) {
     try {
@@ -51,6 +52,8 @@
       return a;
     },
     clearSaved: function () { write(K_SAVED, []); },
+    courseTotal: function () { return read(K_CTOTAL, 0) || 0; },
+    setCourseTotal: function (n) { return write(K_CTOTAL, n); },
     name: function () { return read(K_NAME, ''); },
     setName: function (n) { write(K_NAME, n); }
   };

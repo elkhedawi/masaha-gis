@@ -15,7 +15,11 @@
     return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
   }
 
-  var TOTAL_COURSES = 18;
+  function courseTotal() {
+    var stored = (window.MG && window.MG.courseTotal) ? window.MG.courseTotal() : 0;
+    var listed = (window.MG_COURSES || []).length;
+    return Math.max(stored || 0, listed || 0) || 1;
+  }
 
   ready(function () {
     var MG = window.MG;
@@ -31,17 +35,48 @@
     var nameInput = el('profName');
     if (nameInput) {
       nameInput.value = MG.name();
-      nameInput.addEventListener('input', function () { MG.setName(nameInput.value.trim()); });
+      var saveBtn = el('btnNameSave');
+      function t(s) { return window.__t ? window.__t(s) : s; }
+      function setMode(editing) {
+        if (!saveBtn) return;
+        nameInput.readOnly = !editing;
+        saveBtn.textContent = editing ? t('حفظ') : t('تعديل');
+        saveBtn.classList.remove('ok');
+      }
+      function saveName() {
+        MG.setName(nameInput.value.trim());
+        setMode(false);
+        if (!saveBtn) return;
+        saveBtn.textContent = t('اتحفظ');
+        saveBtn.classList.add('ok');
+        setTimeout(function () {
+          saveBtn.classList.remove('ok');
+          saveBtn.textContent = t('تعديل');
+        }, 1800);
+      }
+      setMode(false);
+      if (saveBtn) saveBtn.addEventListener('click', function () {
+        if (nameInput.readOnly) {
+          setMode(true);
+          nameInput.focus();
+        } else {
+          saveName();
+        }
+      });
+      nameInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !nameInput.readOnly) { e.preventDefault(); saveName(); }
+      });
     }
 
     function renderProgress() {
       var done = MG.doneList();
       var n = done.length;
-      var pct = Math.round(n / TOTAL_COURSES * 100);
+      var total = courseTotal();
+      var pct = Math.round(n / total * 100);
       var box = el('profProg');
       if (box) {
         box.innerHTML =
-          '<div class="res wide"><span>خلصت</span><b>' + n + ' من ' + TOTAL_COURSES + ' كورس</b></div>' +
+          '<div class="res wide"><span>خلصت</span><b>' + n + ' من ' + total + ' كورس</b></div>' +
           '<div class="progbar big"><span class="progfill" style="width:' + pct + '%"></span></div>' +
           '<p class="hint">النسبة: ' + pct + '٪</p>';
       }
@@ -81,7 +116,7 @@
         { id: 'c1', label: 'أول كورس', need: doneCount >= 1, req: 'علّم كورس واحد كخلصته' },
         { id: 'c5', label: '5 كورسات', need: doneCount >= 5, req: '5 كورسات' },
         { id: 'c10', label: '10 كورسات', need: doneCount >= 10, req: '10 كورسات' },
-        { id: 'call', label: 'الكورسات كلها', need: doneCount >= TOTAL_COURSES, req: TOTAL_COURSES + ' كورس' },
+        { id: 'call', label: 'الكورسات كلها', need: doneCount >= courseTotal(), req: courseTotal() + ' كورس' },
         { id: 's1', label: 'أول نتيجة محفوظة', need: savedCount >= 1, req: 'احفظ نتيجة من الأدوات' },
         { id: 's5', label: '5 نتائج محفوظة', need: savedCount >= 5, req: '5 نتائج محفوظة' }
       ];

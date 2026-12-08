@@ -38,6 +38,10 @@
     }
 
     if (cards.length) {
+      if (window.MG.setCourseTotal) window.MG.setCourseTotal(cards.length);
+      if (window.MG_COURSES && window.MG_COURSES.length !== cards.length) {
+        console.warn('Masaha: ' + cards.length + ' course cards but courses-data.js lists ' + window.MG_COURSES.length);
+      }
       cards.forEach(function (c) {
         if (c.querySelector('.donebtn')) return;
         var btn = document.createElement('button');
