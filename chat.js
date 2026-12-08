@@ -22,10 +22,31 @@
     note.className = 'chat-note' + (kind ? ' ' + kind : '');
   }
 
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  // الردود بتيجي من الموديل فيها **عريض** وأحيانًا رموز LaTeX. بنحوّلها لنص نضيف.
+  function pretty(text) {
+    var s = esc(text);
+    s = s.replace(/\\\[([\s\S]*?)\\\]/g, '$1').replace(/\\\(([\s\S]*?)\\\)/g, '$1');
+    s = s.replace(/\$([^$\n]+)\$/g, '$1');
+    s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1) ÷ ($2)');
+    s = s.replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\approx/g, '≈');
+    s = s.replace(/\\text\{([^{}]*)\}/g, '$1');
+    s = s.replace(/\\[a-zA-Z]+/g, '');
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    return s;
+  }
+
   function bubble(text, who) {
     var el = document.createElement('div');
     el.className = 'msg ' + who;
-    el.textContent = text;
+    if (String(who).indexOf('bot') === 0) el.innerHTML = pretty(text);
+    else el.textContent = text;
     log.appendChild(el);
     log.scrollTop = log.scrollHeight;
     return el;
