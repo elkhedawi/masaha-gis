@@ -517,3 +517,5 @@ html[data-theme=light] .srch{color:#3f6212}
 html[data-theme=light] .srcd summary{color:#3f6212}
 .srcpart{display:inline-block;margin:0 8px;padding:1px 9px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700;color:#22d3ee;border:1px solid rgba(34,211,238,.5)}
 html[data-theme=light] .srcpart{color:#0e7490;border-color:#0e7490}
+.bn{font-size:10px;min-width:0;white-space:nowrap}
+.bottomnav{padding-left:2px;padding-right:2px}
