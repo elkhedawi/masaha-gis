@@ -224,7 +224,7 @@
   }
 
   // ---- رقم الإصدار في «عن التطبيق»: من التطبيق نفسه، وإلا نسخة الموقع ----
-  var SITE_VER = '1.3.6';
+  var SITE_VER = '1.3.7';
   var appVerEl = document.getElementById('appVer');
   if (appVerEl) {
     var vNow = '';
@@ -233,12 +233,12 @@
   }
 
   // ---- مشاركة التطبيق: شيت المشاركة الأصلي بتاع أندرويد ----
-  var SHARE_URL = 'https://tinyurl.com/masaha-gis';
+  var SHARE_URL = 'https://tinyurl.com/masaha-app';
   var shareCard = document.getElementById('shareCard');
   var shareSub = document.getElementById('shareSub');
   var shareSubOrig = shareSub ? shareSub.textContent : '';
   function shareBody() {
-    return t('مساحة | GIS — منصة مهندسي المساحة والطلاب. جرّبها: ') + SHARE_URL;
+    return t('مساحة | GIS — منصة مهندسي المساحة والطلاب. نزّل التطبيق: ') + SHARE_URL;
   }
   function shareFlash(msg) {
     if (!shareSub) return;
