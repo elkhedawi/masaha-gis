@@ -255,34 +255,6 @@
     return '';
   }
 
-  function runConvert() {
-    var ta = document.getElementById('convIn');
-    var out = document.getElementById('convOut');
-    var note = document.getElementById('convNote');
-    if (!ta || !out) return;
-    var text = ta.value.trim();
-    if (!text) { if (note) note.textContent = 'الصق محتوى الملف أو اختار ملف الأول.'; return; }
-    var kind = detect(text);
-    try {
-      if (kind === 'kml') {
-        var gj = kmlToGeoJSON(text);
-        out.value = JSON.stringify(gj, null, 2);
-        out.setAttribute('data-kind', 'geojson');
-        if (note) note.textContent = 'تم التحويل: ' + gj.features.length + ' عنصر من KML لـ GeoJSON.';
-      } else if (kind === 'geojson') {
-        var parsed = JSON.parse(text);
-        var kml = geoJSONToKML(parsed);
-        out.value = kml;
-        out.setAttribute('data-kind', 'kml');
-        var count = (parsed.type === 'FeatureCollection' ? parsed.features.length : 1);
-        if (note) note.textContent = 'تم التحويل: ' + count + ' عنصر من GeoJSON لـ KML.';
-      } else {
-        if (note) note.textContent = 'مش عارف نوع الملف — لازم KML أو GeoJSON.';
-      }
-    } catch (e) {
-      if (note) note.textContent = 'مشكلة في الملف: ' + e.message;
-    }
-  }
 
   function wire() {
     var f = document.getElementById('utmFwd');
@@ -296,29 +268,6 @@
     ['utmZone', 'utmHemi', 'utmE', 'utmN'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.addEventListener('input', function () { runBack(true); }); el.addEventListener('change', function () { runBack(true); }); }
-    });
-
-    var conv = document.getElementById('convGo');
-    if (conv) conv.addEventListener('click', runConvert);
-    var file = document.getElementById('convFile');
-    if (file) file.addEventListener('change', function () {
-      var f0 = file.files && file.files[0];
-      if (!f0) return;
-      var r = new FileReader();
-      r.onload = function () {
-        var ta = document.getElementById('convIn');
-        if (ta) ta.value = String(r.result || '');
-        runConvert();
-      };
-      r.readAsText(f0);
-    });
-    var dl = document.getElementById('convDl');
-    if (dl) dl.addEventListener('click', function () {
-      var out = document.getElementById('convOut');
-      if (!out || !out.value.trim()) return;
-      var isKml = out.getAttribute('data-kind') === 'kml';
-      download(isKml ? 'converted.kml' : 'converted.geojson', out.value,
-        isKml ? 'application/vnd.google-earth.kml+xml' : 'application/geo+json');
     });
 
     if (document.getElementById('utmFwdOut')) runForward();

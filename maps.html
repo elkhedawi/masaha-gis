@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07080c">
 <title>الخرايط — مساحة | GIS</title>
 <link rel="stylesheet" href="style.css?v=19">
-<script src="i18n.js?v=21"></script>
+<script src="i18n.js?v=22"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body data-page="maps">
@@ -94,56 +94,7 @@
       <p class="hint">اتأكد إن المنطقة والنصف صح قبل التحويل — رقم منطقة غلط بيديك إحداثيات بعيدة عن مكانك.</p>
     </section>
 
-    <section class="tool" id="convert">
-      <div class="tool-head">
-        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 7V5h9l2 2h5v12H4z"/><path d="m9 14 2 2 4-4"/></svg></div>
-        <div>
-          <h3>تحويل ملفات KML ↔ GeoJSON</h3>
-          <p class="sub">الصق محتوى الملف أو اختار ملف من جهازك، والتحويل بيحصل جوه المتصفح — الملف مش بيترفع على أي سيرفر.</p>
-        </div>
-      </div>
-      <div class="fields" style="grid-template-columns:1fr">
-        <label class="f"><span>الملف الأصلي (KML أو GeoJSON)</span>
-          <textarea id="convIn" spellcheck="false" placeholder="الصق هنا محتوى KML أو GeoJSON..."></textarea>
-        </label>
-      </div>
-      <div class="fields" style="grid-template-columns:1fr">
-        <label class="f"><span>أو اختار ملف من جهازك (.kml / .geojson / .json)</span>
-          <input id="convFile" type="file" accept=".kml,.geojson,.json,application/json,application/vnd.google-earth.kml+xml">
-        </label>
-      </div>
-      <button class="btn-calc" id="convGo" type="button">حوّل</button>
-      <button class="btn-ghost" id="convDl" type="button">نزّل الناتج</button>
-      <p class="hint" id="convNote">بيدعم النقط والخطوط والمضلعات (Point / LineString / Polygon / MultiGeometry).</p>
-      <div class="fields" style="grid-template-columns:1fr">
-        <label class="f"><span>الناتج</span>
-          <textarea id="convOut" spellcheck="false" readonly placeholder="هيظهر هنا بعد التحويل"></textarea>
-        </label>
-      </div>
-      <p class="hint">Shapefile و DWG ملفات مختلفة (قواعد بيانات مكانية وملفات AutoCAD) — مش بتتحول في المتصفح بشكل سليم، وسايبينها بره القسم لحد ما نضيف طريقة صح.</p>
-    </section>
 
-    <section class="tool" id="parked">
-      <div class="tool-head">
-        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div>
-          <h3>اللي لسه قيد التجهيز</h3>
-          <p class="sub">حاجات محتاجة بيانات رسمية أو شغل أكبر من المتصفح — مسيبنها مكتوبة بصراحة بدل ما تطلع ناقصة.</p>
-        </div>
-      </div>
-      <div class="gapcard" style="margin-bottom:10px">
-        <h4>خرائط جيولوجية ومحميات</h4>
-        <p>محتاجة بيانات رسمية (هيئة الثروة المعدنية وجهات المحميات) وترخيص استخدام، وملفاتها كبيرة. هتتضاف كروابط مصادر رسمية متأكدين منها، مش كخرايط مرسومة.</p>
-      </div>
-      <div class="gapcard" style="margin-bottom:10px">
-        <h4>تحويل Shapefile و DWG</h4>
-        <p>Shapefile قاعدة بيانات مكانية كاملة (أكتر من ملف)، وDWG ملف AutoCAD مقفول — الاتنين محتاجين برامج متخصصة (QGIS / ArcGIS / AutoCAD). مبنعملش تحويل ناقص يطلع ملف غلط.</p>
-      </div>
-      <div class="gapcard">
-        <h4>تحميل خرائط جاهزة للطباعة</h4>
-        <p>الخرايط الجاهزة بتحتاج خرائط أساس مرخّصة (كنتور وطرق وحدود)، ولسه بنتفق على مصدر مرخّص.</p>
-      </div>
-    </section>
     <div class="copyright">حقوق النشر محفوظة بواسطة المهندس/ سيف احمد التهامي</div>
   </div>
 </main>
@@ -159,7 +110,7 @@
   <a class="bn" href="settings.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9.1a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9.1a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/></svg>الإعدادات</a>
 </nav>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="maps.js?v=4"></script>
+<script src="maps.js?v=5"></script>
 <script src="worldmap.js?v=3"></script>
 <script src="draw.js?v=3"></script>
 <script src="app.js?v=3"></script>
