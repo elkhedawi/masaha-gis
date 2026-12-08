@@ -163,6 +163,11 @@ ul.soon-list{text-align:right;color:#9aa6b6;font-size:13.5px;line-height:2;max-w
 .chat-head p{color:var(--muted);font-size:13px;margin:0;line-height:1.7;max-width:520px}
 .chat{background:#0b0e14;border:1px solid var(--line2);border-radius:20px;padding:12px;margin-top:14px}
 .chat-log{max-height:min(54vh,430px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 4px}
+.chat-log{scrollbar-width:thin;scrollbar-color:#243040 transparent}
+.chat-log::-webkit-scrollbar{width:8px}
+.chat-log::-webkit-scrollbar-track{background:transparent}
+.chat-log::-webkit-scrollbar-thumb{background:#243040;border-radius:8px}
+.chat-log::-webkit-scrollbar-thumb:hover{background:#33445a}
 .msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
 .msg.bot{background:#121822;border:1px solid #1e2734;color:#dfe6ef;align-self:flex-start;border-end-start-radius:6px}
 .msg.me{background:var(--lime);color:#0a0c10;align-self:flex-end;border-end-end-radius:6px;font-weight:600}
