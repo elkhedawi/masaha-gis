@@ -223,4 +223,11 @@
   });
 
   window.MasahaChat = { open: open, close: close, collapse: collapse };
+
+  // صفحة البوت القديمة (bot.html): نخفي الشات القديم ونفتح البانل الجديد مكانه
+  if (document.body.getAttribute('data-page') === 'bot') {
+    var olds = document.querySelectorAll('.chat-head, .chat');
+    for (var oi = 0; oi < olds.length; oi++) olds[oi].style.display = 'none';
+    open();
+  }
 })();
