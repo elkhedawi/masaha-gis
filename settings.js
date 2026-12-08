@@ -223,63 +223,41 @@
     }
   }
 
-  // ---- نسخة احتياطية: كود أوفلاين جوه التطبيق بس ----
-  show(document.getElementById('bakCard'), !!APP);
-  var bakCard = document.getElementById('bakCard');
-  var bakCode = document.getElementById('bakCode');
-  var bakMsg = document.getElementById('bakMsg');
-  var btnBakCopy = document.getElementById('btnBakCopy');
-  var btnBakRestore = document.getElementById('btnBakRestore');
-  var PREFIX = 'MSH1-';
-  function b64enc(str) { return btoa(unescape(encodeURIComponent(str))); }
-  function b64dec(str) { return decodeURIComponent(escape(atob(str))); }
-  function bakSay(s, ok) {
-    if (!bakMsg) return;
-    bakMsg.textContent = s;
-    bakMsg.hidden = !s;
-    bakMsg.className = 'hint' + (ok ? ' ok-msg' : '');
+  // ---- رقم الإصدار في «عن التطبيق»: من التطبيق نفسه، وإلا نسخة الموقع ----
+  var SITE_VER = '1.3.6';
+  var appVerEl = document.getElementById('appVer');
+  if (appVerEl) {
+    var vNow = '';
+    if (APP && APP.version) { try { vNow = String(APP.version() || ''); } catch (e) { vNow = ''; } }
+    appVerEl.textContent = vNow || SITE_VER;
   }
-  function buildCode() {
-    if (!window.MG) return '';
-    var data = { v: 1, n: MG.name(), d: MG.done(), s: MG.saved() };
-    return PREFIX + b64enc(JSON.stringify(data));
+
+  // ---- مشاركة التطبيق: شيت المشاركة الأصلي بتاع أندرويد ----
+  var SHARE_URL = 'https://tinyurl.com/masaha-gis';
+  var shareCard = document.getElementById('shareCard');
+  var shareSub = document.getElementById('shareSub');
+  var shareSubOrig = shareSub ? shareSub.textContent : '';
+  function shareBody() {
+    return t('مساحة | GIS — منصة مهندسي المساحة والطلاب. جرّبها: ') + SHARE_URL;
   }
-  if (btnBakCopy) btnBakCopy.addEventListener('click', function () {
-    if (!window.MG || !MG.available) { bakSay(t('التخزين مش متاح في المتصفح ده.')); return; }
-    var code = buildCode();
-    if (bakCode) { bakCode.value = code; bakCode.select(); }
-    var copied = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code);
-        copied = true;
-      }
-    } catch (e) { copied = false; }
-    if (!copied && bakCode) { try { document.execCommand('copy'); copied = true; } catch (e2) { copied = false; } }
-    bakSay(t(copied ? 'اتنسخ الكود — احفظه في مكان آمن.' : 'الكود جاهز تحت — انسخه واحفظه في مكان آمن.'), true);
-  });
-  if (btnBakRestore) btnBakRestore.addEventListener('click', function () {
-    if (!window.MG || !MG.available) { bakSay(t('التخزين مش متاح في المتصفح ده.')); return; }
-    var raw = bakCode ? String(bakCode.value || '').trim() : '';
-    if (!raw) { bakSay(t('الصق الكود الأول.')); return; }
-    if (raw.indexOf(PREFIX) !== 0) raw = PREFIX + raw;
-    var obj = null;
-    try { obj = JSON.parse(b64dec(raw.slice(PREFIX.length))); } catch (e) { obj = null; }
-    if (!obj || obj.v !== 1) { bakSay(t('الكود مش صالح. اتأكد إنك لصقت الكود كله.')); return; }
-    if (!obj.n && !obj.d && !obj.s) { bakSay(t('مفيش بيانات في الكود.')); return; }
-    if (!window.confirm(t('الاسترجاع هيمسح الاسم والتقدّم والنتائج اللي على الجهاز ده ويحط بيانات الكود. نكمل؟'))) return;
-    if (obj.n) MG.setName(String(obj.n));
-    MG.clearDone();
-    var d = obj.d || {};
-    Object.keys(d).forEach(function (k) {
-      var it = d[k] || {};
-      MG.setDone(k, true, it.title || '');
-    });
-    MG.clearSaved();
-    var arr = obj.s || [];
-    for (var i = arr.length - 1; i >= 0; i--) { if (arr[i]) MG.addSaved(arr[i]); }
-    counts();
-    bakSay(t('تم الاسترجاع — الاسم والتقدّم والنتائج رجعوا.'), true);
+  function shareFlash(msg) {
+    if (!shareSub) return;
+    shareSub.textContent = msg;
+    setTimeout(function () { shareSub.textContent = t(shareSubOrig); }, 2600);
+  }
+  if (shareCard) shareCard.addEventListener('click', function (e) {
+    var body = shareBody(), subj = t('مساحة | GIS');
+    if (APP && APP.shareText) {
+      e.preventDefault();
+      try { APP.shareText(body, subj); return; } catch (err) { }
+    }
+    if (navigator.share) {
+      e.preventDefault();
+      try { navigator.share({ title: subj, text: body, url: SHARE_URL }).catch(function () { }); return; } catch (err) { }
+    }
+    e.preventDefault();
+    try { navigator.clipboard.writeText(body); shareFlash(t('اتنسخ اللينك — الصقه في أي مكان.')); }
+    catch (err) { window.open(SHARE_URL, '_blank'); }
   });
 
   counts();
