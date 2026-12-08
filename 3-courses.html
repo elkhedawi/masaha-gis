@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>try{if(window.MasahaApp)document.documentElement.className+=" inapp";}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080c">
+<title>الكورسات — مساحة | GIS</title>
+<link rel="stylesheet" href="style.css?v=35">
+<script src="i18n.js?v=27"></script>
+</head>
+<body data-page="courses">
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m15 9-2.2 5.2L9 15l2.2-5.2z"/></svg></span>
+      <span>مساحة | GIS<small>منصة مهندسي المساحة والطلاب</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html" class="on">الكورسات</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="bot.html" data-open-chat>البوت</a>
+      <a href="maps.html">الخرايط</a>
+      <a href="about.html">عنّي</a>
+      <a href="settings.html">الإعدادات</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 class="pagetitle">قسم الكورسات</h1>
+    <p class="pagesub">كورسات ومصادر تعليمية مجانية في المساحة والخرايط والـ GIS — عربي وإنجليزي، وكله مجاني. المُدد والشهادات من صفحات المنصات نفسها (8 ديسمبر 2026).</p>
+
+    <div class="filterbar" id="filters">
+      <button class="fbtn on" data-f="all">الكل <b class="cnt">31</b></button>
+      <button class="fbtn" data-f="course">كورس <b class="cnt">11</b></button>
+      <button class="fbtn" data-f="lessons">دروس <b class="cnt">3</b></button>
+      <button class="fbtn" data-f="book">كتاب <b class="cnt">2</b></button>
+      <button class="fbtn" data-f="articles">مقالات ومدونات <b class="cnt">2</b></button>
+      <button class="fbtn" data-f="youtube">يوتيوب <b class="cnt">99</b></button>
+      <button class="fbtn" data-f="cert">بشهادة <b class="cnt">7</b></button>
+      <button class="fbtn" data-f="ar">عربي <b class="cnt">4</b></button>
+      <button class="fbtn" data-f="en">إنجليزي <b class="cnt">14</b></button>
+    </div>
+
+    <div id="courseProg"></div>
+
+    <div class="csearch" id="cSearch">
+      <svg class="csi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+      <input id="cQ" class="cq" type="search" autocomplete="off" placeholder="ابحث في الكورسات: الاسم أو القناة أو التاج…" aria-label="بحث في الكورسات">
+      <button id="cQx" class="cqx" type="button" aria-label="مسح البحث" hidden>&times;</button>
+    </div>
+    <p class="cqn" id="cQn" hidden></p>
+    <section class="cgroup">
+      <h2 class="sec-title">كورسات مرتبة</h2>
+    <div class="courses" id="courses">
+
+      <article class="course" data-price="free" data-lang="ar" data-type="course">
+        <h3>مبادئ وتقنيات نظم المعلومات الجغرافية</h3>
+        <div class="plat">مهارة تك — وزارة الاتصالات (ITI)</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">3 س 5 د · 6 فصول و31 فيديو</span><span class="tag cert">شهادة إتمام</span></div>
+        <a class="go" href="https://maharatech.gov.eg/course/view.php?id=2356" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="ar" data-type="course">
+        <h3>مسار نظم المعلومات الجغرافية الكامل</h3>
+        <div class="plat">GeoSteps Academy — أ.د. جمعة داود</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">8 كورسات: ArcGIS Desktop، ArcMap، ArcGIS Online، إخراج فني</span><span class="tag cert">شهادة بترتيب مع الموقع</span></div>
+        <a class="go" href="https://geostepsacademy.com/course/gis-full-track/" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="ar" data-type="course">
+        <h3>مقدمة في المساحة المستوية</h3>
+        <div class="plat">GeoSteps Academy</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">أسبوعين · ~10 محاضرات</span><span class="tag">ميزانيات · كميات · كنتور · حفر وردم</span></div>
+        <a class="go" href="https://geostepsacademy.com/course/introduction-to-surveying/" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="ar" data-type="course">
+        <h3>نظم المعلومات الجغرافية والاستشعار عن بعد</h3>
+        <div class="plat">منصة معارف</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">~1500 طالب · تقييم 4.4/5</span><span class="tag cert">شهادة مجانية</span></div>
+        <a class="go" href="https://www.m3aarf.com/certificate/17165/%D9%86%D8%B8%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%88-GIS-video" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>ArcGIS Pro Basics + GIS Basics + ArcGIS Online Basics</h3>
+        <div class="plat">Esri Academy</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">~50 دقيقة لكل كورس</span><span class="tag cert">شهادة لكل كورس</span></div>
+        <a class="go" href="https://www.esri.com/en-us/training/catalog/5cad02469b1f4010cad9ac46/arcgis-pro-basics" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Esri MOOCs</h3>
+        <div class="plat">Esri Academy</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">4–6 أسابيع</span><span class="tag cert">شهادة</span></div>
+        <a class="go" href="https://www.esri.com/en-us/training/catalog/live-training-seminars-moocs" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>QGIS Training Manual — المرجع الرسمي</h3>
+        <div class="plat">QGIS Documentation</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">مرجع كامل</span><span class="tag">بدون شهادة</span></div>
+        <a class="go" href="https://docs.qgis.org/3.44/en/docs/training_manual/" target="_blank" rel="noopener">افتح المرجع ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Introduction to Land Surveying</h3>
+        <div class="plat">Alison</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">1.5 إلى 3 ساعات · فيديو</span></div>
+        <a class="go" href="https://alison.com/course/introduction-to-land-surveying" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Land Surveying and Architecture</h3>
+        <div class="plat">Alison</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">3 إلى 4 ساعات</span></div>
+        <a class="go" href="https://alison.com/course/land-surveying-and-architecture" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Modern Surveying Techniques</h3>
+        <div class="plat">NPTEL — IIT Roorkee</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">أ.د. S.K. Ghosh</span></div>
+        <a class="go" href="https://nptel.ac.in/courses/105107121" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Using land-cover information to monitor progress on SDG 15</h3>
+        <div class="plat">FAO eLearning Academy</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">بيانات الغطاء الأرضي</span><span class="tag cert">شهادة إتمام</span></div>
+        <a class="go" href="https://elearning.fao.org/course/view.php?id=1098" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Geotech4Tenure — geospatial technology for land tenure</h3>
+        <div class="plat">FAO eLearning Academy</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">التقنيات الجيومكانية وحقوق الأرض</span><span class="tag cert">شهادة إتمام</span></div>
+        <a class="go" href="https://elearning.fao.org/course/view.php?id=1054" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Geospatial Analysis</h3>
+        <div class="plat">Kaggle Learn</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">حوالي 4 ساعات · 5 دروس تطبيقية · Python</span></div>
+        <a class="go" href="https://www.kaggle.com/learn/geospatial-analysis" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="lessons">
+        <h3>Earth Engine Beginner's Cookbook</h3>
+        <div class="plat">Google Earth Engine</div>
+        <div class="meta"><span class="tag">دروس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">بيانات متجهة وراستر · دروس تطبيقية</span></div>
+        <a class="go" href="https://developers.google.com/earth-engine/tutorials/community/beginners-cookbook" target="_blank" rel="noopener">افتح الدروس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>ArcGIS Pro Quick-Start Tutorials</h3>
+        <div class="plat">ArcGIS (Esri) — قناة يوتيوب</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">يوتيوب · 22 فيديو</span></div>
+        <a class="go" href="https://www.youtube.com/playlist?list=PLGZUzt4E4O2IJFxX_Bhp98MJEw5ItRtvb" target="_blank" rel="noopener">افتح قائمة التشغيل ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>ArcGIS Pro Full Course</h3>
+        <div class="plat">HealthGIS — يوتيوب</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">يوتيوب · 12 فيديو</span></div>
+        <a class="go" href="https://www.youtube.com/playlist?list=PLZaynkhWEq5khpLFz-oGdc97C0lakPeZf" target="_blank" rel="noopener">افتح قائمة التشغيل ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>ArcGIS Pro - How To Series</h3>
+        <div class="plat">CartoRedux — يوتيوب</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">يوتيوب · قائمة تشغيل</span></div>
+        <a class="go" href="https://www.youtube.com/playlist?list=PLwlfo9n0qTCIVLTnAwpD7StWr1E-Yf3zE" target="_blank" rel="noopener">افتح قائمة التشغيل ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>ArcGIS Pro Full Beginner's Course (2025 Extended)</h3>
+        <div class="plat">RS &amp; GIS — يوتيوب</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">يوتيوب · فيديو واحد</span></div>
+        <a class="go" href="https://www.youtube.com/watch?v=8BNxax0HyjA" target="_blank" rel="noopener">افتح الفيديو ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="ar" data-type="course">
+        <h3>دورة برنامج ArcGIS Pro من البداية للاحتراف</h3>
+        <div class="plat">GIS 4 YOU — حاتم طارق (يوتيوب)</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">يوتيوب · 80 فيديو</span></div>
+        <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1kDx2UU1oKaFZRaLJn9xqv" target="_blank" rel="noopener">افتح قائمة التشغيل ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="ar" data-type="course">
+        <h3>النمذجة المكانية في ArcGIS Pro</h3>
+        <div class="plat">GIS 4 YOU — حاتم طارق (يوتيوب)</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">يوتيوب · 37 فيديو</span></div>
+        <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG29dLLVeFokk6QOFydkfxyn" target="_blank" rel="noopener">افتح قائمة التشغيل ←</a>
+      </article>
+
+    </div>
+      <article class="course" data-price="free" data-lang="ar" data-type="course">
+        <h3>أساسيات الأوتوكاد (AutoCAD) — مقرر جامعة المنصورة</h3>
+        <div class="plat">منصة معارف — جامعة المنصورة (MAARF) · م. شرين الشافعي</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">6 ساعات · واجهة البرنامج والإحداثيات وأدوات الرسم</span><span class="tag">مقرر جامعي</span></div>
+        <a class="go" href="https://vmc1.mans.edu.eg/courses/course-v1:Mansoura_University+Eng_CAD_001+2022_T2/about" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="ar" data-type="course">
+        <h3>تصميم وتنفيذ الطرق بـ Civil 3D</h3>
+        <div class="plat">منصة معارف (m3aarf)</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">حوالي 9 ساعات · 6 أقسام</span><span class="tag">مسارات وقطاعات وتقاطعات</span><span class="tag cert">شهادة مجانية</span></div>
+        <a class="go" href="https://www.m3aarf.com/certificate/22188/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%A7%D9%84%D8%B7%D8%B1%D9%82-%D8%A8-Civil-3D-video" target="_blank" rel="noopener">افتح الكورس ←</a>
+      </article>
+    </section>
+
+    <section class="cgroup" id="sources">
+      <h2 class="sec-title">مصادر تعليمية مجانية (11)</h2>
+      <p class="hint" style="margin-bottom:14px">مصادر مفتوحة مجانية للتعلم الذاتي، كلها إنجليزي. الشهادة مكتوبة بس لو المنصة بتقولها صريح.</p>
+      <div class="courses">
+
+      <article class="course" data-price="free" data-lang="en" data-cert="1" data-type="course">
+        <h3>NASA ARSET — الاستشعار عن بعد التطبيقي</h3>
+        <div class="plat">NASA EarthData</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي (+ إسباني)</span><span class="tag">تدريب مباشر 2–3 جلسات × ساعتين + مواد ذاتية</span><span class="tag cert">شهادة حضور</span></div>
+        <a class="go" href="https://www.earthdata.nasa.gov/data/projects/arset" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="lessons">
+        <h3>Learn ArcGIS — دروس ومسارات Esri الرسمية</h3>
+        <div class="plat">Esri</div>
+        <div class="meta"><span class="tag">دروس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">دروس قصيرة ومسارات كاملة (ArcGIS Pro / Online / Field Maps)</span><span class="tag">بدون شهادة</span></div>
+        <a class="go" href="https://learn.arcgis.com/en/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="lessons">
+        <h3>QGIS Tutorials and Tips</h3>
+        <div class="plat">Ujaval Gandhi</div>
+        <div class="meta"><span class="tag">دروس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">من الأساسيات لـ PyQGIS — تعلّم ذاتي</span><span class="tag">بدون شهادة</span></div>
+        <a class="go" href="https://www.qgistutorials.com/en/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="lessons">
+        <h3>Spatial Thoughts — مواد كورسات مفتوحة</h3>
+        <div class="plat">Spatial Thoughts</div>
+        <div class="meta"><span class="tag">دروس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">QGIS متقدم · PyQGIS · GEE · GDAL — دراسة ذاتية</span><span class="tag">شهادة QGIS.org بفلوس (اختياري)</span></div>
+        <a class="go" href="https://courses.spatialthoughts.com/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-cert="1" data-type="course">
+        <h3>EO College — كورسات استشعار عن بعد (MOOC)</h3>
+        <div class="plat">EO College</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">من 3 لـ12 درس — مثال: Echoes in Space في 5 أسابيع</span><span class="tag cert">شهادة إنجاز</span></div>
+        <a class="go" href="https://eo-college.org/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Geo-Python — بايثون لعلوم الأرض</h3>
+        <div class="plat">University of Helsinki</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">7 أسابيع (بيبدأ 31 أغسطس)</span><span class="tag">بدون شهادة للطلاب الخارجيين</span></div>
+        <a class="go" href="https://geo-python-site.readthedocs.io/en/latest/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="course">
+        <h3>Introduction to Python GIS</h3>
+        <div class="plat">CSC Finland</div>
+        <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">3 أيام — المواد متاحة على النت دايمًا</span><span class="tag">بدون شهادة</span></div>
+        <a class="go" href="https://automating-gis-processes.github.io/CSC/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="book">
+        <h3>Geocomputation with Python — كتاب مفتوح</h3>
+        <div class="plat">Dorman · Graser · Nowosad · Lovelace</div>
+        <div class="meta"><span class="tag">كتاب</span><span class="tag free">مجاني أونلاين</span><span class="tag">إنجليزي</span><span class="tag">تحليل بيانات جغرافية بـ Python — مرجع كامل</span><span class="tag">بدون شهادة</span></div>
+        <a class="go" href="https://py.geocompx.org/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="book">
+        <h3>Geocomputation with R — كتاب مفتوح</h3>
+        <div class="plat">Lovelace · Nowosad · Muenchow</div>
+        <div class="meta"><span class="tag">كتاب</span><span class="tag free">مجاني أونلاين</span><span class="tag">إنجليزي (+ إسباني وفرنسي وياباني)</span><span class="tag">تحليل مكاني بـ R — مرجع كامل</span><span class="tag">بدون شهادة</span></div>
+        <a class="go" href="https://r.geocompx.org/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="articles">
+        <h3>GIS Geography — شرح ومقالات</h3>
+        <div class="plat">GISGeography</div>
+        <div class="meta"><span class="tag">مقالات</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">شرح مبسط للـ GIS + مقارنات برامج</span><span class="tag">بدون شهادة</span></div>
+        <a class="go" href="https://www.gisgeography.com/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      <article class="course" data-price="free" data-lang="en" data-type="articles">
+        <h3>GeospatialPython — مدونة أكواد</h3>
+        <div class="plat">مدونة مجتمعية لأكواد Python</div>
+        <div class="meta"><span class="tag">مدونة</span><span class="tag free">مجاني</span><span class="tag">إنجليزي</span><span class="tag">أكواد Python للخرايط — آخر تحديث 2023</span><span class="tag">بدون شهادة</span></div>
+        <a class="go" href="http://geospatialpython.com/" target="_blank" rel="noopener">افتح المصدر ←</a>
+      </article>
+
+      </div>
+    </section>
+
+    
+  
+    <section class="cgroup" id="ytSec">
+      <h2 class="sec-title">كورسات من قنوات يوتيوب</h2>
+      <p class="ytnote">قوائم تشغيل حقيقية من قنوات مساحة وخرائط وGIS عربية — كل كارت بيفتح القائمة على القناة نفسها.</p>
+    <div class="cgroup ytgroup">
+      <div class="cghead"><b>GIS 4 YOU</b><a href="https://www.youtube.com/@gis4you" target="_blank" rel="noopener">@gis4you على يوتيوب</a><span class="cgcnt">41 قائمة</span></div>
+      <div class="courses">
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>قبل البرامج | حكايات التفكير المكاني قبل الكمبيوتر</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLSwDgh64TdGA" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>برامج غيّرت الخريطة | تاريخ برامج نظم المعلومات الجغرافية</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLZ0pnUQo7HTg" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>مفهوم في دقيقة | مفاهيم نظم المعلومات الجغرافية</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLZrsNCb5tP7Q" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس تطبيقية متنوعة - ArcGIS Pro</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG37D4onlnS79hXGr--Hfl5O" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة قواعد البيانات الجغرافية</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2Kgw8SBzmx2LriIsde3OG-" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>تكامل نظم المعلومات الجغرافية وأعمال المكتب الفني المساحي</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1dWF3bE8ayT6XtZTvniPnR" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>Python code &amp; querying SQL For Attribute</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG0zfI7J2mhrpIkSDLmVyDK4" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>الإخراج الفني لخريطة مشروع التخرج - المساحة والخرائط والجيوماتكس</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG111fO4VpKXQ6YW3EbQCJgO" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة برنامج Arc GIS من البداية للإحتراف (المستوى الثاني)</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1mmHO9f3WCXBLPlL5v--jw" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة CartoDB - Web Map</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1G48e2rnrxeWbUtfT-MCj4" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>تطبيق الجمع الميداني ArcGIS Quick capture</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1BXD7daJdCfnoGOOiO5Q0O" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>مصادر البيانات الجغرافية GIS Data</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1imu0nmjUI7HnD30pH9IdI" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>مشروع إنشاء بوستر كارتوجرافي (حرب فيتنام)</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2OPBV8BwB77iJbEXoZTg8P" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس في تطبيق Arcscene</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2n1dmgkwriucq3coPXDLWb" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>ترميز البيانات- Symbology in ArcGIS</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG3lqIXPDw1pYJe74OZ_2D_E" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس في الإستشعار عن بعد - Remote Sensing</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG0Vn0hEL4W9e4ZxXHlLK8nf" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>قواعد الطبولوجي - Topology ArcGIS</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG0-HK_Dm2BSas4O5DoymJRo" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>كورس الاستشعار عن بعد - PCI Geomatica</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG3RZOZgJydJXneLRiFdPdHo" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس تطبيقية متنوعة QGIS</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG3ZkMdyjrVBLHe8w_5sfr3h" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>كورس QGIS إحترافي كامل</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1hZxtnlMO9Sm65uZr8Z09k" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة AutoCad إحترافية من الصفر</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2HDg2dZ4JwXM6HH8NVWT5Z" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>كورس الشبكات Network Analyst</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG0d2yoOt42o_Xa03xnWALMi" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>كورس إحترافي آلية بناء النماذج - Model builder ArcGIS</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG0J4B8ijQrVtm2gXd__Av2U" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس تحميل بيانات Open Street Map</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1NVyLH8SUBZtP3L7ZzoyHW" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس أشكال التوزيعات البشرية على الاكسل + يدوي</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2yJm-svdQ7VeA10gLBwLqK" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس تحديد البيانات Selection In ArcGIS</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG3eFYpdkdJk_E7sCgWv_iD-" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>تطبيقات للهواتف الذكية في الـ GIS</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1TGBWuSpwMqHtDu0GwvYw-" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>إشتقاق التراكيب الجيولوجية الخطية - extract Lineament Extrac</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2gGKqVXlwPEpLLacBMwXVj" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>التحويل بين صيغ نظم الاحداثيات</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG28QJ4cKUhqfWiJkoyl1I22" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>مشاكل وحلول في GIS</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2_e8X-3pkDH3o5b2XLt3qP" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس متنوعة في برنامج الاتوكاد</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG3pKJMjbQkz0FvqDM9IRWVm" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة برنامج جوجل ايرث برو - Google Earth Pro</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG33oQuhhG_5A2MRGPBUoXzx" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة برنامج سيرفر - Surfer</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1h5VKfAiukaOn7Y3ic0364" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>شرح جميع أدوات Arc toolbox</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG1SPJCxggLm9YwRrUSC3sz5" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>Layout ArcMap - الاخراج الفني للخرائط</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG0FxREj9PDtFF9bCfKOammo" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة لإنشاء خريطة كنتورية - Contour Map Arcmap</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG12-YWjqSmdCGkzaSqeozp4" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس فى GPS Hand</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG3ydexColm-HrXhdWgby9fu" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة التحليل الهيدرولوجي - Hydrology In Arcmap</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2S4Tp6fAvdLGEMLbv_LVx2" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>مشروع إنشاء خريطة سياحية ArcMap</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG32iME3ICATgOcyzzGsCUCy" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دروس تطبيقية متنوعة ArcMap</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG3M_41Bi5GAknqU2z_emekp" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة برنامج Arc GIS من البداية للإحتراف</h3>
+          <div class="plat">GIS 4 YOU — @gis4you</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLi5-9SH2ORG2DOFG14EfZle0OLhtyHFu4" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+      </div>
+    </div>
+    <div class="cgroup ytgroup">
+      <div class="cghead"><b>د. جمعة داود — Gomaa Dawod</b><a href="https://www.youtube.com/@GomaaDawod" target="_blank" rel="noopener">@GomaaDawod على يوتيوب</a><span class="cgcnt">24 قائمة</span></div>
+      <div class="courses">
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة المساحة البحرية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y6jshxmUG7Nq-wreK_laxfc" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>المواصفات المساحية المصرية 2020</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4FpthkZwOsW78nVDlb2BQH" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة تحليل و ضبط الارصاد المساحية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y6LTcSMQaetLPfrJJYyn3LX" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>قواعد البيانات و نظم المعلومات الجغرافية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y7rnp3fNM2ndmyNEJxpyj-B" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>تطبيقات الجيوماتكس</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4a-pvkM5xSgAcPaBiCOI2u" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>حلول جيوماتكس عملية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y7sqVGce94t5EF6C8UcHNsI" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود عن تحميل المعلومات المكانية من قواعد البيانات العالمية علي الانترنت</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y5lI6gU2ypTZMCKEZbcIDic" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د جمعة داود عن الأجهزة المساحية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y52otbj0IhTe8r6ekoDLHj7" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود: مقدمة نظرية في التحليل المكاني</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y47BFrhBw9kKLQcEo_q2glu" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود: مقدمة في المساحة الجيوديسية المتقدمة</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y60fbLk-Xnefeq0llJFj173" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود: مقدمة نظرية في علم نظم المعلومات الجغرافية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4c_fxh5udTpuVXIGx9cDOe" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود: مقدمة في المساحة التصويرية و الاستشعار عن بعد</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y6zQ6ZwQQKh9uBhL_KbKAuv" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود: مقدمة في المساحة الجيوديسية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4yuTf0_uLaWpo2VGmWAhn3" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود: مقدمة في المساحة الطبوغرافية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4dXbKvePD9C4dyG-aVtj6l" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود عن المساحة المستوية: الميزانيات و الكميات</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y7_YfxfJyz2YrpPrJz4hsuR" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة: ما هو الجي بي أس؟</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y6RHFhDiMVJPAaPdKfClcoX" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>محاضرات د مني سعد في نظرية الاخطاء</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y7jYtbveVTs_B59k8WFIdcy" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>محاضرات المستوي الثالث من الدورة التدريبية للدكتور جمعة داود لبرنامج Arc GIS</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y7Ikoo0P7Jlte9IvwuAE1D5" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>محاضرات د. جمعة داود في الاستشعار عن بعد و الصور الجوية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4z9S1jfopq3orVCLLNHpqV" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>محاضرات د. جمعة داود في الخرائط و نظم المعلومات الجغرافية</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y43VsZ50qSpIo2yH7Domhma" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>محاضرات د. جمعة داود في المساحة و الجي بي أس</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4RjI88wCkhzYe8hrtFO7b3" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود في Arc GIS المستوي الثاني</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y5WiwUGE033X4v6BMuaYILX" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود في Arc GIS المستوي الأول</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4H8EYoSCvdahCr2VxYz-P_" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورة د. جمعة داود في الجي بي أس</h3>
+          <div class="plat">د. جمعة داود — @GomaaDawod</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL-2sBQtgS7Y4nZwe-XB8KjVJiWFIth6LL" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+      </div>
+    </div>
+    <div class="cgroup ytgroup">
+      <div class="cghead"><b>د. رشا نوفل — Dr Rasha Nofal</b><a href="https://www.youtube.com/@drrashanofal6249" target="_blank" rel="noopener">@drrashanofal6249 على يوتيوب</a><span class="cgcnt">17 قائمة</span></div>
+      <div class="courses">
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>تطبيقات AI</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbkZ-zelRNRbboJOvVKznfGx" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>التحليل المكانى فى نظم المعلومات الجغرافية بالتطبيق على برنامج ArcGISPro</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbl_SleNAikFaIs2F6X33ejH" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>تطبيقات البايثون في نظم المعلومات الجغرافٌية</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbm52yeDtvcwNjYlNgN3hq6h" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>ModelBuilder in ArcGIS Pro</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbkUkLySPrmT9ii5jyv8wfFd" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>Network Analsyt Arc GISPro</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhblHg8F3KGMU6WS-qpFd3dTg" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>منصة EoFactory</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhblFN8VErjzX5X2cix8ueymw" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>محاضرات دبلوم كلية الآداب جامعة عين شمس (ويب GIS)</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbk-jwpFylpmYlMWS-0UfqRk" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>محاضرات جامعة القاهرة (ويب GIS)</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbmLg6q5mVlGQeRIjAa7ov1r" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>تطبيقات مادة التحليل المكانى</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhblpRmclblpFQpd3AZYYStcy" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>Arc GISPRO</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbkQeB1Dtu56Mty0W29HLmn9" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>تطبيقات الويب فى نظم المعلومات الجغرافيه</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbkNT6xqD_eT2LeJX7JR7U27" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>Google Earth Engine 🌎</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbl3wnpGVUHqpNPoktAtV6wb" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>كتاب الف سؤال حول نظم المعلومات الجغرافيه</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbmfcdKIeA3VZd9oHytR0VOE" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>التحليل المكاني في نظم المعلومات الجغرافيه</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbnsKvZWvvMoMXygHqk7ym11" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>النمذجة المكانية</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhbly1g_zivyvukAdTwf13aRU" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>البرمجة بلغة R وتطبيقاتها في نظم المعلومات الجغرافيه</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhblnJ5xS-_HFyaPp8vmBY0Hu" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>البايثون في نظم المعلومات الجغرافيه</h3>
+          <div class="plat">د. رشا نوفل — @drrashanofal6249</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PL3VABW3wEhblkAOxqMcfCTCH-MfXl2rss" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+      </div>
+    </div>
+    <div class="cgroup ytgroup">
+      <div class="cghead"><b>م. رضا بدر — GEOMATICS REDA BADR</b><a href="https://www.youtube.com/@RedaBadr888" target="_blank" rel="noopener">@RedaBadr888 على يوتيوب</a><span class="cgcnt">15 قائمة</span></div>
+      <div class="courses">
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>Cad To GIS</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gsqcpPSrbhbXw7YbafUWCvX" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>ArcGIS Online</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gtWTV2mePoqiNkh2lH3cVTB" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>Remote sensing Reda Badr الاستشعار عن بعد رضا بدر</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gszcgQZOkCBQ4o2EAMsuDHB" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>ArcGIS Online | Experience Builder</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gv06QfKCv7vzwDgKHelx3Kq" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>ArcPy for ArcGIS PRO</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86guW_D8nznsi9ttzkz0ufT7J" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>ArcPy for ArcGIS pro</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86guoLYz6yrxHvT6hMVl43MnH" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>Arcpy for Arc GIS desktop</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gsg38cc298hG_TJXoB0MLoR" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>PYTHON FOR ARCGIS تطبيقات البايثون مع ارك جي اي اس</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gtPTQQUboz1fSx-WvGi_HWE" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورات جامعة جدة في الجيوماتكس 2023</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gsuj3dLj6axAWfFvN0eR0Qn" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>حسابات المساح في الموقع</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gtxURc9BBRkqiaatkW3ZrXp" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>دورات جامعة جدة في تخصصات الجيوماتكس المتنوعة</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gsUHC-1V121CN95Nad-0mp6" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>HOW TO LEARN GIS كيف نتعلم نظم المعلومات الجغرافية</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gsh101kGTZXtiahCTUfgEfc" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>برنامج الاوتوكاد من البداية الى الاحتراف</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gtH5EGPEBrkxSzpznwGWQKr" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>المساحة في الطرق</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gsm-HtUOIEW9jSmqo1NDwjI" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+        <article class="course" data-price="free" data-lang="ar" data-type="course" data-yt="1">
+          <h3>كورس GPS STATION</h3>
+          <div class="plat">م. رضا بدر — @RedaBadr888</div>
+          <div class="meta"><span class="tag">كورس</span><span class="tag free">مجاني</span><span class="tag">عربي</span><span class="tag">قائمة تشغيل يوتيوب</span></div>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpmHtKox86gvs5DwrlMEEf48TfZk_6M94" target="_blank" rel="noopener">افتح الكورس ←</a>
+        </article>
+      </div>
+    </div>
+    </section>
+    <div class="copyright">حقوق النشر محفوظة بواسطة المهندس/ سيف احمد التهامي</div>
+</div>
+</main>
+
+<a class="fab-bot" href="bot.html" aria-label="البوت" title="البوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="7.6" width="14.8" height="12" rx="4.2"/><path d="M12 7.6V5.4"/><circle cx="12" cy="3.7" r="1.7" fill="currentColor" stroke="none"/><path d="M4.6 11.6v3.2M19.4 11.6v3.2"/><circle cx="9.5" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><path d="M9.7 16.6c.6.65 1.4 1 2.3 1s1.7-.35 2.3-1"/></svg></a>
+<script src="nav.js?v=4"></script>
+<script src="courses-data.js?v=2"></script>
+<script src="store.js?v=4"></script>
+<script src="track.js?v=6"></script>
+<script src="upd.js?v=2"></script>
+<script src="app.js?v=5"></script>
+<script src="chatpanel.js?v=3"></script>
+<script src="dhikr.js?v=1"></script>
+</body>
+</html>
