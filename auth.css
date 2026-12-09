@@ -1,0 +1,51 @@
+/* مساحة | GIS — شاشات الحساب المحلي (تصميم فاتح، مستقل عن ثيم التطبيق) */
+html.auth-lock body{background:#eef2f7!important}
+html.auth-lock body > :not(#authScreen):not(script){display:none!important}
+#authScreen{position:fixed;inset:0;z-index:9999;overflow:auto;background:#eef2f7;color:#1b2433;
+  font-family:'Tajawal',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;direction:rtl}
+#authScreen *{box-sizing:border-box}
+#authScreen .as-glow{position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(420px 260px at 88% -70px,rgba(200,247,81,.30),transparent 70%),
+             radial-gradient(380px 240px at 6% 4%,rgba(61,218,215,.18),transparent 72%)}
+#authScreen .as-wrap{position:relative;min-height:100%;display:flex;flex-direction:column;padding:34px 22px 26px}
+#authScreen .as-brand{display:flex;align-items:center;gap:12px}
+#authScreen .as-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#07080c;
+  background:linear-gradient(140deg,#c8f751,#3ddad7);box-shadow:0 8px 18px rgba(61,218,215,.28);flex:0 0 auto}
+#authScreen .as-mark.big{width:76px;height:76px;border-radius:24px;margin:0 auto 18px}
+#authScreen .as-bname{font-weight:800;font-size:18px;color:#1b2433;letter-spacing:.2px}
+#authScreen .as-bsub{display:block;font-size:11px;font-weight:500;color:#5a6678;margin-top:1px}
+#authScreen .as-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:6px}
+#authScreen .as-body.center{align-items:center;text-align:center}
+#authScreen h1{margin:0 0 6px;font-size:25px;font-weight:800;color:#1b2433;letter-spacing:-.2px}
+#authScreen .as-lead{margin:0 0 22px;font-size:13.5px;color:#5a6678;line-height:1.7}
+#authScreen .as-field{margin-bottom:14px}
+#authScreen .as-field > span{display:block;font-size:12.5px;font-weight:500;color:#334155;margin-bottom:7px}
+#authScreen .as-inp{position:relative}
+#authScreen input{width:100%;height:52px;border:1px solid #dfe6ee;background:#f7f9fb;border-radius:14px;
+  padding:0 16px;font-family:inherit;font-size:15px;color:#1b2433;outline:none;transition:border-color .15s,box-shadow .15s}
+#authScreen input::placeholder{color:#a7b2c1;font-weight:400}
+#authScreen input:focus{border-color:#9fd23a;box-shadow:0 0 0 4px rgba(159,210,58,.16);background:#fff}
+#authScreen input[dir="ltr"]{text-align:right}
+#authScreen .as-pw input{padding-left:52px}
+#authScreen .as-eye{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;
+  background:transparent;display:grid;place-items:center;color:#7c8899;cursor:pointer;border-radius:10px}
+#authScreen .as-row{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 20px}
+#authScreen .as-link{font-size:12.5px;font-weight:500;color:#5f8f00;text-decoration:none;background:none;border:0;
+  font-family:inherit;cursor:pointer;padding:0}
+#authScreen .as-btn{width:100%;height:52px;border-radius:14px;border:0;font-family:inherit;font-size:16px;font-weight:800;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+#authScreen .as-primary{background:linear-gradient(140deg,#c8f751,#a9e04a);color:#0b1206;box-shadow:0 10px 22px rgba(169,224,74,.35)}
+#authScreen .as-ghost{background:#fff;color:#1b2433;border:1px solid #dfe6ee;margin-top:10px;font-weight:700;font-size:15px}
+#authScreen .as-err input{border-color:#d64545;background:#fff7f7}
+#authScreen .as-err input:focus{box-shadow:0 0 0 4px rgba(214,69,69,.12);border-color:#d64545}
+#authScreen .as-emsg{position:relative;margin-top:8px;padding-inline-start:21px;font-size:12px;font-weight:500;color:#d64545;line-height:1.6}
+#authScreen .as-emsg svg{position:absolute;inset-inline-start:0;top:4px}
+#authScreen .as-note{display:flex;align-items:flex-start;gap:8px;margin-top:18px;padding:12px 14px;border-radius:14px;
+  background:rgba(200,247,81,.14);border:1px solid rgba(159,210,58,.32);color:#3d4a2a;font-size:12px;line-height:1.65;text-align:right}
+#authScreen .as-note svg{flex:0 0 auto;margin-top:1px;color:#5f8f00}
+#authScreen .as-center-note{max-width:320px;width:100%}
+#authScreen .as-btn-narrow{max-width:320px}
+#authScreen .as-msg{font-size:12.5px;color:#8b4a00;background:rgba(255,193,94,.18);border:1px solid rgba(214,150,40,.32);
+  padding:10px 12px;border-radius:12px;margin-top:14px;line-height:1.6;display:none}
+#authScreen .as-msg.on{display:block}
+#authScreen .as-hidden{display:none!important}
