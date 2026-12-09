@@ -10,9 +10,11 @@
   }
 
   /* فلتر الكورسات + بحث حي في كل الكورسات */
-  var fb = document.getElementById('filters');
-  var qEl = document.getElementById('cQ');
-  if (fb || qEl) {
+  window.MasahaInit_courseFilters = function () {
+    var fb = document.getElementById('filters');
+    var qEl = document.getElementById('cQ');
+    if (!(fb || qEl)) return;
+
     var cards = [].slice.call(document.querySelectorAll('.course'));
     var btns = fb ? [].slice.call(fb.querySelectorAll('.fbtn')) : [];
     var qnEl = document.getElementById('cQn');
@@ -87,7 +89,9 @@
     }
     window.addEventListener('masaha-lang', apply);
     apply();
-  }
+    };
+  window.MasahaInit_courseFilters();
+
 
   var C = window.Calc;
   if (!C) return;
