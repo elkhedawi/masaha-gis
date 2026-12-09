@@ -194,7 +194,7 @@
   }
 
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
-  ready(function () {
+  ready(window.MasahaInit_tools = function () {
     var pairs = [['dGo', runDist], ['cvGo', runCoord], ['shGo', runShapes], ['sxGo', runSection], ['lvGo', runLevel]];
     pairs.forEach(function (p) { var b = el(p[0]); if (b) b.addEventListener('click', p[1]); });
     var kind = el('shKind');
