@@ -65,7 +65,7 @@
         }
         row.appendChild(btn);
       });
-      window.addEventListener('masaha-lang', paint);
+      if (!window.__trackLangBound) { window.__trackLangBound = 1; window.addEventListener('masaha-lang', paint); }
       paint();
     }
 
