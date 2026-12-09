@@ -833,3 +833,24 @@ html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:
 
 /* المحتوى بيستنى لحد ما الترجمة تتطبق فعليًا (تفادي فلاش العربي) */
 html.i18n-wait body{visibility:hidden!important}
+
+/* ===== الشريط السفلي الجديد: بيل عايم + كبسولة للتاب النشط ===== */
+.bnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:0;padding:7px;border-radius:34px;border:1px solid rgba(12,20,32,.06);background:rgba(255,255,255,.97);box-shadow:0 12px 30px rgba(10,18,30,.16),0 2px 6px rgba(10,18,30,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html[data-theme="dark"] .bnav,html:not([data-theme="light"]) .bnav{background:rgba(14,18,26,.97);border-color:rgba(255,255,255,.07);box-shadow:0 14px 34px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35)}
+.bnav .it{flex:0 0 auto;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:center;height:46px;padding:0 7px;border-radius:23px;color:#4d5a6d;font-size:13px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;overflow:visible;transition:background-color .2s ease,color .2s ease,padding .26s cubic-bezier(.4,0,.2,1)}
+html[data-theme="dark"] .bnav .it,html:not([data-theme="light"]) .bnav .it{color:#9aa8bc}
+.bnav .it svg{width:22px;height:22px;flex:0 0 auto;stroke-width:1.7;overflow:visible}
+.bnav .it span{display:inline-block;max-width:0;opacity:0;overflow:hidden;font-size:13px;font-weight:700;line-height:1;margin-inline-start:0;transition:max-width .3s cubic-bezier(.4,0,.2,1),opacity .18s ease,margin-inline-start .3s cubic-bezier(.4,0,.2,1)}
+.bnav .it.on{padding:0 13px;background:#123f6d;color:#fff}
+.bnav .it.on span{max-width:92px;opacity:1;margin-inline-start:7px}
+html[data-theme="dark"] .bnav .it.on,html:not([data-theme="light"]) .bnav .it.on{background:#c8f751;color:#08111a}
+html[data-theme="light"] .bnav .it.on,html[data-theme="light"] .bnav .it.on span,html[data-theme="light"] .bnav .it.on svg{color:#fff}
+html[data-theme="dark"] .bnav .it.on span,html[data-theme="dark"] .bnav .it.on svg,html:not([data-theme="light"]) .bnav .it.on span,html:not([data-theme="light"]) .bnav .it.on svg{color:#08111a}
+@media(max-width:380px){.bnav .it{padding:0 5px}.bnav .it svg{width:20px;height:20px}.bnav .it.on{padding:0 10px}.bnav .it.on span{font-size:12px;margin-inline-start:6px}}
+
+/* زر الشات بوت: يتزحزح فوق البيل الجديد بمسافة مريحة */
+.fab-bot{left:14px;bottom:calc(98px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.fab-bot{bottom:calc(94px + env(safe-area-inset-bottom))}}
+
+/* سطر حقوق OpenStreetMap بقى فوق يمين الخريطة: تنسيق خفيف يليق بالشكل */
+#map .leaflet-top.leaflet-right .leaflet-control-attribution{direction:ltr;margin:0 8px 0 0;border-radius:10px;padding:2px 7px;font-size:10px;line-height:1.5}
