@@ -854,3 +854,50 @@ html[data-theme="dark"] .bnav .it.on span,html[data-theme="dark"] .bnav .it.on s
 
 /* سطر حقوق OpenStreetMap بقى فوق يمين الخريطة: تنسيق خفيف يليق بالشكل */
 #map .leaflet-top.leaflet-right .leaflet-control-attribution{direction:ltr;margin:0 8px 0 0;border-radius:10px;padding:2px 7px;font-size:10px;line-height:1.5}
+
+/* ===== الرفع الميداني (شاشة تسجيل النقاط) ===== */
+.fld-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fld-row .btn-ghost,.fld-row .btn-calc{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.fld-gps,.fld-cam{flex:0 0 auto}
+.fld-status{font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:8px 11px;margin:6px 0 10px;line-height:1.6}
+.fld-map{height:320px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0e131c}
+html[data-theme="light"] .fld-status{background:#f4f7fb;border-color:#dbe2ec;color:#4d5a6d}
+html[data-theme="light"] .fld-map{background:#e9eef5;border-color:#d7dee9}
+.fld-grid{grid-template-columns:1fr 1fr}
+@media(max-width:420px){.fld-grid{grid-template-columns:1fr 1fr}}
+.fld-prev{position:relative;width:64px;height:64px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.fld-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.fld-prev button{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.fld-save .btn-calc{flex:1 1 auto}
+.fld-save .btn-ghost{flex:0 0 auto}
+.fld-bar{display:flex;gap:8px;margin:8px 0 12px}
+.fld-stat{flex:1 1 0;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center}
+.fld-stat span{display:block;font-size:10.5px;color:var(--muted2);margin-bottom:3px}
+.fld-stat b{font-size:15px;color:var(--lime)}
+html[data-theme="light"] .fld-stat{background:#f4f7fb;border-color:#dbe2ec}
+html[data-theme="light"] .fld-stat b{color:#4d7c0f}
+.fld-list{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
+.fld-item{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:9px}
+.fld-thumb{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 auto;display:grid;place-items:center;background:rgba(200,247,81,.10);color:var(--lime);font-weight:800}
+.fld-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fld-info b{font-size:13.5px}
+.fld-coord{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fld-desc{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld-time{font-size:10.5px;color:var(--muted2)}
+.fld-item-btns{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.fld-mini{font:inherit;font-size:11.5px;padding:5px 9px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.fld-mini.danger{color:#ff8b8b;border-color:rgba(255,139,139,.35)}
+.fld-empty{font-size:12.5px;color:var(--muted2);text-align:center;padding:16px 8px;border:1px dashed var(--line);border-radius:16px}
+html[data-theme="light"] .fld-item{background:#f7f9fc;border-color:#dde4ee}
+html[data-theme="light"] .fld-mini{border-color:#dde4ee;color:#26313f}
+.fld-exp{flex-wrap:wrap}
+.fld-exp .btn-calc{flex:1 1 100%}
+.fld-exp .btn-ghost{flex:1 1 0}
+
+#fieldMapCard,#fieldForm,#fieldList{scroll-margin-top:76px}
+
+a.tool.fld-entry{display:block;text-decoration:none;color:inherit}
+a.tool.fld-entry .tool-head{margin:0}
+a.qtcard.fld-entry{text-decoration:none;color:var(--text)}
+a.qtcard.fld-entry .qtname{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.fld-new{display:inline-block;font-size:10.5px;font-weight:800;color:#08111a;background:var(--lime);border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle}
