@@ -910,3 +910,14 @@ main[data-skeleton] .sk-c{height:136px;margin:14px 0;border-radius:18px;backgrou
 
 /* رسم كروت الكورسات اللي في الشاشة بس */
 .course{content-visibility:auto;contain-intrinsic-size:auto 190px}
+
+/* الخريطة جوه حدود الكارت: تمنع طبقات Leaflet إنها تطلع فوق الأزرار العائمة */
+.leaflet-container{position:relative;z-index:0;isolation:isolate}
+/* زر الشات بوت فوق الكروت والخرايط وشريط التنقل في كل الصفحات */
+.fab-bot{z-index:88}
+
+/* زر الشات بوت بقى في الهيدر (شمال) بدل ما يعوم فوق الكروت والخرايط */
+@media (max-width:899px){
+  .fab-bot{position:fixed;top:calc(15px + env(safe-area-inset-top));left:16px;right:auto;bottom:auto;width:48px;height:48px;z-index:88}
+  .fab-bot svg{width:25px;height:25px}
+}
