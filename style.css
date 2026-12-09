@@ -916,8 +916,17 @@ main[data-skeleton] .sk-c{height:136px;margin:14px 0;border-radius:18px;backgrou
 /* زر الشات بوت فوق الكروت والخرايط وشريط التنقل في كل الصفحات */
 .fab-bot{z-index:88}
 
-/* زر الشات بوت بقى في الهيدر (شمال) بدل ما يعوم فوق الكروت والخرايط */
+/* زر الشات بوت عايم تحت فوق شريط التنقل، وبعد مساحة فاضية تحته في المحتوى */
 @media (max-width:899px){
-  .fab-bot{position:fixed;top:calc(15px + env(safe-area-inset-top));left:16px;right:auto;bottom:auto;width:48px;height:48px;z-index:88}
-  .fab-bot svg{width:25px;height:25px}
+  .fab-bot{position:fixed;top:auto;bottom:calc(96px + env(safe-area-inset-bottom));left:14px;right:auto;width:46px;height:46px;z-index:88}
+  .fab-bot svg{width:24px;height:24px}
+}
+/* مساحة فاضية أسفل المحتوى وكروت الخرايط علشان الزر ميغطيش حاجة مهمة */
+main{padding-bottom:96px}
+#fieldMapCard{padding-bottom:64px}
+.mapcard,.map-card{padding-bottom:64px}
+/* ارتفاع الخرايط على الموبايل يخلي آخر الخريطة فوق الزر العايم */
+@media (max-width:899px){
+  #map{height:252px}
+  #fieldmap,.fld-map{height:292px}
 }
