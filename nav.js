@@ -14,15 +14,19 @@
   function tab(href, ic, label, on) {
     return '<a class="it' + (on ? ' on' : '') + '" href="' + href + '">' + IC[ic] + '<span>' + label + '</span></a>';
   }
-  var nav = '<nav class="bnav" aria-label="التنقل">' +
-    tab('courses.html', 'book', 'الكورسات', P === 'courses') +
-    tab('sources.html', 'layers', 'المصادر', P === 'sources') +
-    tab('tools.html', 'ruler', 'الأدوات', P === 'tools') +
-    '<a class="fabc' + (P === 'home' ? ' on' : '') + '" href="index.html" aria-label="الرئيسية"><span class="ring">' + IC.home + '</span><span>الرئيسية</span></a>' +
-    tab('maps.html', 'map', 'الخرايط', P === 'maps') +
-    tab('about.html', 'user', 'عنّي', P === 'about') +
-    tab('settings.html', 'gear', 'الإعدادات', P === 'settings') +
-    '</nav>';
+  var ITEMS = [
+    ['index.html', 'home', 'الرئيسية', 'home'],
+    ['tools.html', 'ruler', 'الأدوات', 'tools'],
+    ['maps.html', 'map', 'الخرايط', 'maps'],
+    ['sources.html', 'layers', 'المصادر', 'sources'],
+    ['courses.html', 'book', 'الكورسات', 'courses'],
+    ['about.html', 'user', 'عنّي', 'about'],
+    ['settings.html', 'gear', 'الإعدادات', 'settings']
+  ];
+  var nav = '<nav class="bnav" aria-label="التنقل">' + ITEMS.map(function (it) {
+    var on = P === it[3] || (it[3] === 'home' && P === 'home');
+    return '<a class="it' + (on ? ' on' : '') + '" href="' + it[0] + '" aria-label="' + it[2] + '">' + IC[it[1]] + '<span>' + it[2] + '</span></a>';
+  }).join('') + '</nav>';
   document.body.insertAdjacentHTML('beforeend', nav);
 
   /* استجابة فورية عند أول لمسة + تحميل مسبق للصفحات */
