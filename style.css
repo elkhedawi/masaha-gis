@@ -930,3 +930,9 @@ main{padding-bottom:96px}
   #map{height:252px}
   #fieldmap,.fld-map{height:292px}
 }
+
+/* لما الكيبورد يفتح: الشريط السفلي وزر الشات بوت يختفوا بحواف ناعمة */
+.bnav{transition:transform .22s cubic-bezier(.3,.8,.4,1),opacity .16s ease}
+.fab-bot{transition:transform .18s cubic-bezier(.3,.8,.4,1),opacity .16s ease}
+html.kb-open .bnav{transform:translateY(118%);opacity:0;pointer-events:none}
+html.kb-open .fab-bot{transform:translateY(118%) scale(.92);opacity:0;pointer-events:none}
