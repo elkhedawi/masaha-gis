@@ -901,3 +901,12 @@ a.tool.fld-entry .tool-head{margin:0}
 a.qtcard.fld-entry{text-decoration:none;color:var(--text)}
 a.qtcard.fld-entry .qtname{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
 .fld-new{display:inline-block;font-size:10.5px;font-weight:800;color:#08111a;background:var(--lime);border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle}
+
+/* هيكل تحميل مؤقت عند تبديل التابات (skeleton) */
+main[data-skeleton]{min-height:62vh;padding-top:6px}
+main[data-skeleton] .sk-h{height:30px;width:58%;margin:20px auto 12px;border-radius:10px;background:var(--line);opacity:.7}
+main[data-skeleton] .sk-p{height:14px;width:82%;margin:0 auto 20px;border-radius:8px;background:var(--line);opacity:.5}
+main[data-skeleton] .sk-c{height:136px;margin:14px 0;border-radius:18px;background:var(--card);border:1px solid var(--line);opacity:.85}
+
+/* رسم كروت الكورسات اللي في الشاشة بس */
+.course{content-visibility:auto;contain-intrinsic-size:auto 190px}
