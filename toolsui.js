@@ -82,6 +82,7 @@
     }
     var card = up(e.target, '.qtcard');
     if (card) {
+      if (card.tagName === 'A' && card.getAttribute('href')) return; /* كارت بيفتح صفحة، سيبه يتصرف */
       e.preventDefault();
       openTool(card.getAttribute('data-tool'));
     }
