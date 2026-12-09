@@ -284,4 +284,6 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
+  window.MasahaInit = window.MasahaInit || {};
+  window.MasahaInit['maps'] = wire;
 })();
