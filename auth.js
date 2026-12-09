@@ -91,6 +91,7 @@
       (err ? '<div class="as-emsg">' + ICON.alert + '<span>كلمة المرور غلط. جرّب تاني أو اعمل إعادة تعيين.</span></div>' : '') +
       '</div><div class="as-row"><button class="as-link" type="button" data-go="reset">نسيت كلمة المرور؟</button></div>' +
       '<button class="as-btn as-primary" data-do="login">دخول</button>' +
+      (acc.email ? '' : '<button class="as-btn as-ghost" data-go="signup">إنشاء حساب جديد</button>') +
       '<div class="as-msg" id="asMsg"></div>' +
       '<div class="as-note">' + ICON.lock + '<span>الحساب على الجهاز ده بس. بياناتك مش بتطلع من الموبايل ومفيش سيرفر بيستقبلها.</span></div></div>';
   };
@@ -174,6 +175,7 @@
   }
 
   function doSignup() {
+    if (get(ACC)) { mount('login'); return; }
     var name = val('asName'), email = val('asEmail').toLowerCase(), p1 = val('asPass'), p2 = val('asPass2');
     if (name.length < 2) { msg('اكتب اسمك (حرفين على الأقل).'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg('اكتب بريد إلكتروني صحيح.'); return; }
@@ -222,7 +224,7 @@
     var go = t.closest('[data-go]');
     if (go) {
       var g = go.getAttribute('data-go');
-      if (g === 'nologin') { msg('مفيش حساب محفوظ على الجهاز ده. لو كان عندك حساب هنا قبل كده، فاتمسح مع بيانات التطبيق، ومفيش نسخة على سيرفر ترجّعه. لازم تعمل حساب جديد.'); return; }
+      if (g === 'nologin') { mount('login'); return; }
       if (g === 'cancel') { unlock(); return; }
       mount(g);
       return;

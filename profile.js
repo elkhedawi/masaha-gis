@@ -23,50 +23,8 @@
 
   ready(function () {
     var MG = window.MG;
-    var storeNote = el('profStore');
-    if (!MG || !MG.available) {
-      if (storeNote) {
-        storeNote.className = 'soon-note';
-        storeNote.textContent = 'المتصفح ده مانع التخزين المحلي، فالتقدّم والمحفوظات مش هيشتغلوا فيه. جرّب متصفح تاني أو اطلع من وضع التصفح المتخفي.';
-      }
-      return;
-    }
+    if (!MG || !MG.available) return;
 
-    var nameInput = el('profName');
-    if (nameInput) {
-      nameInput.value = MG.name();
-      var saveBtn = el('btnNameSave');
-      function t(s) { return window.__t ? window.__t(s) : s; }
-      function setMode(editing) {
-        if (!saveBtn) return;
-        nameInput.readOnly = !editing;
-        saveBtn.textContent = editing ? t('حفظ') : t('تعديل');
-        saveBtn.classList.remove('ok');
-      }
-      function saveName() {
-        MG.setName(nameInput.value.trim());
-        setMode(false);
-        if (!saveBtn) return;
-        saveBtn.textContent = t('اتحفظ');
-        saveBtn.classList.add('ok');
-        setTimeout(function () {
-          saveBtn.classList.remove('ok');
-          saveBtn.textContent = t('تعديل');
-        }, 1800);
-      }
-      setMode(false);
-      if (saveBtn) saveBtn.addEventListener('click', function () {
-        if (nameInput.readOnly) {
-          setMode(true);
-          nameInput.focus();
-        } else {
-          saveName();
-        }
-      });
-      nameInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !nameInput.readOnly) { e.preventDefault(); saveName(); }
-      });
-    }
 
     function renderProgress() {
       var done = MG.doneList();
