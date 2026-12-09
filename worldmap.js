@@ -9,7 +9,7 @@
     return (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  ready(function () {
+  ready(window.MasahaInit_worldmap = function () {
     var box = el('map');
     if (!box) return;
     if (!box.offsetHeight || box.offsetHeight < 80) box.style.height = '340px';
@@ -28,8 +28,10 @@
       return;
     }
 
-    var map = L.map(box, { zoomControl: true, worldCopyJump: true, attributionControl: true })
+    var map = L.map(box, { zoomControl: true, worldCopyJump: true, attributionControl: false })
       .setView([27, 30], 3);
+    /* سطر حقوق OpenStreetMap فوق يمين عشان مايتغطاش بالشريط السفلي العايم */
+    L.control.attribution({ position: 'topright', prefix: false }).addTo(map);
 
     var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
