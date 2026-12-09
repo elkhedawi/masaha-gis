@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>try{if(window.MasahaApp)document.documentElement.className+=" inapp";}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080c">
+<title>تسجيل نقاط ميدانية — مساحة | GIS</title>
+<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="auth.css?v=2">
+<script src="i18n.js?v=28"></script>
+<script src="auth.js?v=5"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body data-page="field">
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m15 9-2.2 5.2L9 15l2.2-5.2z"/></svg></span>
+      <span>مساحة | GIS<small>منصة مهندسي المساحة والطلاب</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html">الكورسات</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="bot.html" data-open-chat>البوت</a>
+      <a href="maps.html">الخرايط</a>
+      <a href="about.html">عنّي</a>
+      <a href="settings.html">الإعدادات</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 class="pagetitle">تسجيل نقاط ميدانية</h1>
+    <p class="pagesub">سجّل نقطة بالـGPS أو من الخريطة، اكتب بياناتها وصورتها، واحفظها على جهازك، وبعدين صدّرها ملف جاهز للرفع.</p>
+
+    <section class="tool" id="fieldMapCard">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <div>
+          <h3>موقع النقطة</h3>
+          <p class="sub">دوس على الخريطة تحدد النقطة، أو استخدم زر «التقاط GPS» وانت واقف عليها.</p>
+        </div>
+      </div>
+      <div class="fld-row">
+        <button class="btn-ghost fld-gps" id="gpsBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          التقاط GPS
+        </button>
+        <button class="btn-ghost" id="clearPos" type="button">مسح الموقع</button>
+      </div>
+      <div class="fld-status" id="gpsStatus">الموقع لسه ما اتحددش — دوس على الخريطة أو استخدم GPS.</div>
+      <div id="fieldmap" class="fld-map"></div>
+      <p class="hint">دقة GPS الموبايل تقديرية (± مترات) وبتتأثر بالمباني، ومش بديل عن أجهزة المساحة (محطة متكاملة أو RTK).</p>
+    </section>
+
+    <section class="tool" id="fieldForm">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+        <div>
+          <h3>بيانات النقطة</h3>
+          <p class="sub">الرقم بيتزود لوحده، والإحداثيات بتتملى من الخريطة أو الـGPS وتقدر تعدّلها بإيدك.</p>
+        </div>
+      </div>
+      <div class="fields fld-grid">
+        <label class="f"><span>الرقم</span><input id="fNo" inputmode="numeric" value="1"></label>
+        <label class="f"><span>الكود</span><input id="fCode" placeholder="BM-01" spellcheck="false"></label>
+        <label class="f"><span>خط الطول (Lon)</span><input id="fLon" inputmode="decimal" placeholder="30.000000" spellcheck="false"></label>
+        <label class="f"><span>خط العرض (Lat)</span><input id="fLat" inputmode="decimal" placeholder="27.000000" spellcheck="false"></label>
+        <label class="f"><span>الارتفاع Z (م)</span><input id="fZ" inputmode="decimal" placeholder="اختياري" spellcheck="false"></label>
+      </div>
+      <label class="f"><span>الوصف</span><textarea id="fDesc" rows="2" placeholder="علامة، وصف المكان، ملاحظات..." spellcheck="false"></textarea></label>
+      <div class="fld-row">
+        <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
+        <button class="btn-ghost fld-cam" id="photoBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+          صورة
+        </button>
+        <div class="fld-prev" id="photoPrev" hidden>
+          <img id="photoImg" alt="صورة النقطة">
+          <button id="photoDel" type="button" aria-label="مسح الصورة">×</button>
+        </div>
+      </div>
+      <div class="err" id="fErr" hidden></div>
+      <div class="fld-row fld-save">
+        <button class="btn-calc" id="saveBtn" type="button">حفظ النقطة</button>
+        <button class="btn-ghost" id="resetBtn" type="button">إلغاء</button>
+      </div>
+    </section>
+
+    <section class="tool" id="fieldList">
+      <div class="tool-head">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="2" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="2" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="2" cy="18" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <div>
+          <h3>النقاط المحفوظة</h3>
+          <p class="sub">كل نقطة بتتحفظ على جهازك. اضغط على أي نقطة تشوفها على الخريطة أو تمسحها.</p>
+        </div>
+      </div>
+      <div class="fld-bar">
+        <div class="fld-stat"><span>عدد النقاط</span><b id="ptsCount">0</b></div>
+        <div class="fld-stat"><span>CRS</span><b>EPSG:4326</b></div>
+        <div class="fld-stat"><span>UTM</span><b id="utmZone">—</b></div>
+      </div>
+      <div id="ptsList" class="fld-list"></div>
+      <div class="fld-row fld-exp">
+        <button class="btn-ghost" id="expGeo" type="button">تصدير GeoJSON</button>
+        <button class="btn-ghost" id="expCsv" type="button">تصدير CSV</button>
+        <button class="btn-calc" id="shareBtn" type="button">مشاركة / رفع</button>
+      </div>
+      <p class="hint">النقاط محفوظة على جهازك بس. «مشاركة / رفع» بتفتح تطبيقات جهازك (واتساب، درايف، إيميل) وتبعت ملف GeoJSON بالنقاط كلها.</p>
+    </section>
+
+    <div class="copyright">حقوق النشر محفوظة بواسطة المهندس/ سيف احمد التهامي</div>
+  </div>
+</main>
+
+<a class="fab-bot" href="bot.html" aria-label="البوت" title="البوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="7.6" width="14.8" height="12" rx="4.2"/><path d="M12 7.6V5.4"/><circle cx="12" cy="3.7" r="1.7" fill="currentColor" stroke="none"/><path d="M4.6 11.6v3.2M19.4 11.6v3.2"/><circle cx="9.5" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><path d="M9.7 16.6c.6.65 1.4 1 2.3 1s1.7-.35 2.3-1"/></svg></a>
+<script src="nav.js?v=8"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="field.js?v=1"></script>
+<script src="upd.js?v=2"></script>
+<script src="app.js?v=5"></script>
+<script src="chatpanel.js?v=3"></script>
+<script src="dhikr.js?v=1"></script>
+</body>
+</html>
