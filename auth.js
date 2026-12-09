@@ -222,7 +222,7 @@
     var go = t.closest('[data-go]');
     if (go) {
       var g = go.getAttribute('data-go');
-      if (g === 'nologin') { msg('مفيش حساب محفوظ على الجهاز ده. اعمل حساب جديد الأول.'); return; }
+      if (g === 'nologin') { msg('مفيش حساب محفوظ على الجهاز ده. لو كان عندك حساب هنا قبل كده، فاتمسح مع بيانات التطبيق، ومفيش نسخة على سيرفر ترجّعه. لازم تعمل حساب جديد.'); return; }
       if (g === 'cancel') { unlock(); return; }
       mount(g);
       return;
