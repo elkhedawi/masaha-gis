@@ -21,7 +21,6 @@
     '<a class="fabc' + (P === 'home' ? ' on' : '') + '" href="index.html" aria-label="الرئيسية"><span class="ring">' + IC.home + '</span><span>الرئيسية</span></a>' +
     tab('maps.html', 'map', 'الخرايط', P === 'maps') +
     tab('about.html', 'user', 'عنّي', P === 'about') +
-    tab('account.html', 'id', 'حسابي', P === 'account') +
     tab('settings.html', 'gear', 'الإعدادات', P === 'settings') +
     '</nav>';
   document.body.insertAdjacentHTML('beforeend', nav);

@@ -108,7 +108,7 @@
       '<div class="as-note">' + ICON.lock + '<span>مش محتاج تأكيد إيميل ولا كود. الحساب بيتخزن على الموبايل، وهتفضل داخل بعد كده.</span></div></div>';
   };
 
-  scr.reset = function () {
+  scr.reset = function (mode) {
     var acc = get(ACC) || {};
     return brand + '<div class="as-body">' +
       '<h1>إعادة تعيين كلمة المرور</h1>' +
@@ -117,7 +117,7 @@
       pw('كلمة المرور الجديدة', 'asPass', '8 حروف على الأقل') +
       pw('تأكيد كلمة المرور الجديدة', 'asPass2', 'اكتبها تاني') +
       '<button class="as-btn as-primary" style="margin-top:6px" data-do="reset">حفظ كلمة المرور</button>' +
-      '<button class="as-btn as-ghost" data-go="login">رجوع للدخول</button>' +
+      (mode === 'settings' ? '<button class="as-btn as-ghost" data-go="cancel">إلغاء</button>' : '<button class="as-btn as-ghost" data-go="login">رجوع للدخول</button>') +
       '<div class="as-msg" id="asMsg"></div></div>';
   };
 
@@ -206,6 +206,8 @@
     if (!t) return;
     var out0 = t.closest('[data-auth="signout"]');
     if (out0) { window.MasahaAuth.signOut(); return; }
+    var accBtn = t.closest('[data-acc="reset"]');
+    if (accBtn) { window.MasahaAuth.openReset(); return; }
     if (!overlay) return;
     var eye = t.closest('[data-eye]');
     if (eye) {
@@ -221,6 +223,7 @@
     if (go) {
       var g = go.getAttribute('data-go');
       if (g === 'nologin') { msg('مفيش حساب محفوظ على الجهاز ده. اعمل حساب جديد الأول.'); return; }
+      if (g === 'cancel') { unlock(); return; }
       mount(g);
       return;
     }
@@ -246,6 +249,17 @@
   window.MasahaAuth = {
     account: function () { return get(ACC); },
     signedIn: signedIn,
+    openReset: function () {
+      if (!signedIn()) return false;
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'authScreen';
+        document.body.appendChild(overlay);
+      }
+      root.classList.add('auth-lock');
+      mount('reset', 'settings');
+      return true;
+    },
     signOut: function () {
       rm(SES);
       try { location.href = 'index.html'; } catch (e) { location.reload(); }

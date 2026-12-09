@@ -74,8 +74,8 @@ footer a.fb{display:inline-flex;align-items:center;gap:6px;color:#9fb0c2;border:
 .bn svg{opacity:.9}
 
 /* page titles */
-.pagetitle{font-size:23px;font-weight:800;margin:6px 0 3px}
-.pagesub{color:var(--muted);font-size:13.5px;margin:0}
+.pagetitle{font-size:23px;font-weight:800;margin:6px 0 3px;padding-inline:7px;line-height:1.42;overflow-wrap:break-word}
+.pagesub{color:var(--muted);font-size:13.5px;margin:0;padding-inline:7px}
 
 /* courses */
 .filterbar{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 12px}
@@ -194,7 +194,7 @@ ul.soon-list{text-align:right;color:#9aa6b6;font-size:13.5px;line-height:2;max-w
   .sections .card{grid-column:span 2}
   .sections .card:nth-child(4),.sections .card:nth-child(5){grid-column:span 3}
   .courses{grid-template-columns:repeat(3,1fr)}
-  .pagetitle{font-size:30px}
+  .pagetitle{font-size:30px;line-height:1.35;overflow-wrap:break-word}
   .tool{padding:20px}
 }
 
