@@ -5,7 +5,7 @@
     else fn();
   }
 
-  ready(function () {
+  ready(window.MasahaInit_courses = function () {
     if (!window.MG) return;
 
     var cards = [].slice.call(document.querySelectorAll('.course'));
