@@ -67,3 +67,44 @@
     }
   } catch (e) {}
 })();
+
+/* إخفاء الشريط السفلي وزر الشات بوت لما الكيبورد يفتح (visualViewport) */
+(function () {
+  var vv = window.visualViewport;
+  if (!vv) return;
+  var root = document.documentElement;
+  var THRESHOLD = 150;
+  var base = Math.max(window.innerHeight || 0, vv.height || 0);
+  var isOpen = false;
+  var timer = 0;
+  function kbHeight() {
+    var h = window.innerHeight || 0;
+    var vh = vv.height || h;
+    var shrink = base - Math.min(h, vh);
+    var pan = vv.offsetTop || 0;
+    return Math.max(shrink, pan);
+  }
+  function apply() {
+    var open = kbHeight() > THRESHOLD;
+    if (open === isOpen) return;
+    isOpen = open;
+    if (open) { root.classList.add('kb-open'); } else { root.classList.remove('kb-open'); }
+  }
+  function schedule() {
+    if (timer) return;
+    timer = window.setTimeout(function () { timer = 0; apply(); }, 50);
+  }
+  function current() { return Math.max(window.innerHeight || 0, vv.height || 0); }
+  window.addEventListener('orientationchange', function () { base = current(); schedule(); });
+  window.addEventListener('resize', function () { if (current() > base) base = current(); schedule(); });
+  vv.addEventListener('resize', schedule);
+  vv.addEventListener('scroll', schedule);
+  document.addEventListener('focusout', function () {
+    window.setTimeout(function () {
+      var a = document.activeElement;
+      var typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+      if (!typing && !(kbHeight() > THRESHOLD)) { isOpen = false; root.classList.remove('kb-open'); }
+    }, 140);
+  });
+  apply();
+})();
