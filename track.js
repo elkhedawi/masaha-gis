@@ -33,7 +33,7 @@
         var pct = Math.round(n / total * 100);
         bar.innerHTML = '<div class="progline"><span class="progtxt">تقدّمك: <b>' + n + '</b> من <b>' + total + '</b> كورس</span>' +
           '<span class="progbar"><span class="progfill" style="width:' + pct + '%"></span></span>' +
-          '<a class="proglink" href="profile.html">شوف ملفك ←</a></div>';
+          '</div>';
       }
     }
 
