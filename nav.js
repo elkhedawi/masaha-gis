@@ -24,7 +24,7 @@
     ['settings.html', 'gear', 'الإعدادات', 'settings']
   ];
   var nav = '<nav class="bnav" aria-label="التنقل">' + ITEMS.map(function (it) {
-    var on = P === it[3] || (it[3] === 'home' && P === 'home');
+    var on = P === it[3] || (it[3] === 'tools' && P === 'field');
     return '<a class="it' + (on ? ' on' : '') + '" href="' + it[0] + '" aria-label="' + it[2] + '">' + IC[it[1]] + '<span>' + it[2] + '</span></a>';
   }).join('') + '</nav>';
   document.body.insertAdjacentHTML('beforeend', nav);
