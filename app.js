@@ -101,6 +101,7 @@
   window.MasahaInit_courseFilters();
 
 
+  window.MasahaInit_toolsCalc = function () {
   var C = window.Calc;
   if (!C) return;
 
@@ -216,4 +217,6 @@
   on(['slH', 'slV', 'slD2', 'slA2'], slopeCalc);
   scaleCalc();
   slopeCalc();
+  };
+  window.MasahaInit_toolsCalc();
 })();
