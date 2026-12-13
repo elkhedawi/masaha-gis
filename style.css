@@ -922,7 +922,7 @@ main[data-skeleton] .sk-c{height:136px;margin:14px 0;border-radius:18px;backgrou
   .fab-bot svg{width:24px;height:24px}
 }
 /* مساحة فاضية أسفل المحتوى وكروت الخرايط علشان الزر ميغطيش حاجة مهمة */
-main{padding-bottom:96px}
+main{padding-bottom:170px}
 #fieldMapCard{padding-bottom:64px}
 .mapcard,.map-card{padding-bottom:64px}
 /* ارتفاع الخرايط على الموبايل يخلي آخر الخريطة فوق الزر العايم */
@@ -943,4 +943,22 @@ html[data-theme="light"] .credit{border-top-color:#d6dde8;color:#6b7687}
 .credit .cr-name{direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:.2px}
 .credit + .copyright{margin-top:12px;padding-top:0;border-top:0}
 /* مساحة كفاية تحت سطر النسبة وحقوق النشر عشان زر البوت العايم ميغطيهمش */
-body[data-page="sources"] main,body[data-page="courses"] main{padding-bottom:170px}
+body[data-page="sources"] main,body[data-page="courses"] main{padding-bottom:200px}
+
+/* شاشة البداية جوه التطبيق: شعار + سطر الحقوق والنسبة تحت */
+#masahaSplash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);color:var(--text);opacity:1;transition:opacity .38s ease}
+#masahaSplash.out{opacity:0;pointer-events:none}
+#masahaSplash .sp-mark{width:78px;height:78px;border-radius:26px;background:linear-gradient(140deg,#c8f751,#3ddad7);display:grid;place-items:center;color:#07080c;box-shadow:0 16px 36px rgba(61,218,215,.26);margin-bottom:6px}
+#masahaSplash .sp-name{font-size:20px;font-weight:800;letter-spacing:.2px}
+#masahaSplash .sp-sub{font-size:12.5px;color:var(--muted)}
+#masahaSplash .sp-bot{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font-size:11px;line-height:2.05;color:var(--muted2);padding:0 22px}
+#masahaSplash .sp-bot span{display:block}
+html.auth-lock #masahaSplash{display:flex!important}
+html[data-theme="light"] #masahaSplash{background:#eef2f7;color:#1b2433}
+html[data-theme="light"] #masahaSplash .sp-bot{color:#6b7687}
+
+/* بلوك التذييل: اسم التطبيق + الحقوق + النسبة */
+.appfoot{margin-top:16px;padding-top:12px;border-top:1px solid #161b26;text-align:center;font-size:11px;line-height:2.05;color:var(--muted2)}
+.appfoot span{display:block}
+html[data-theme="light"] .appfoot{border-top-color:#d6dde8;color:#6b7687}
+.credit + .appfoot{border-top:0;padding-top:0;margin-top:10px}
