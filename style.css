@@ -936,3 +936,11 @@ main{padding-bottom:96px}
 .fab-bot{transition:transform .18s cubic-bezier(.3,.8,.4,1),opacity .16s ease}
 html.kb-open .bnav{transform:translateY(118%);opacity:0;pointer-events:none}
 html.kb-open .fab-bot{transform:translateY(118%) scale(.92);opacity:0;pointer-events:none}
+
+/* سطر صغير بيوضّح إن الكورسات والمصادر منقولة عن صاحبها */
+.credit{margin-top:16px;padding-top:12px;border-top:1px solid #161b26;text-align:center;font-size:11px;line-height:1.85;color:var(--muted2)}
+html[data-theme="light"] .credit{border-top-color:#d6dde8;color:#6b7687}
+.credit .cr-name{direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:.2px}
+.credit + .copyright{margin-top:12px;padding-top:0;border-top:0}
+/* مساحة كفاية تحت سطر النسبة وحقوق النشر عشان زر البوت العايم ميغطيهمش */
+body[data-page="sources"] main,body[data-page="courses"] main{padding-bottom:170px}
