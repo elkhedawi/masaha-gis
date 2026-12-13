@@ -76,11 +76,19 @@
       fb.addEventListener('click', function (e) {
         var b = e.target.closest ? e.target.closest('.fbtn') : null;
         if (!b) return;
-        btns.forEach(function (x) { x.classList.remove('on'); });
-        b.classList.add('on');
-        curF = b.getAttribute('data-f');
+        var f = b.getAttribute('data-f');
+        if (curF === f) {            /* نفس الفلتر تاني = رجوع لكل الكورسات */
+          b.classList.remove('on');
+          curF = 'all';
+        } else {
+          btns.forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          curF = f;
+        }
         apply();
       });
+      var totEl = document.getElementById('ftotN');
+      if (totEl) totEl.textContent = cards.length;
     }
     if (qEl) {
       qEl.addEventListener('input', apply);
