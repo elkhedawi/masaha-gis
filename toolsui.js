@@ -1,13 +1,10 @@
-/* مساحة | GIS — واجهة الأدوات: شبكة أدوات سريعة + فتح أداة في شاشة لوحدها + مفضلة */
+/* مساحة | GIS — واجهة الأدوات: شبكة أدوات سريعة + فتح أداة في شاشة لوحدها + مفضلة
+   نسخة 2: العناصر بتتقرأ من جديد في كل مرة، والهوك بيتنده عند كل زيارة للصفحة،
+   فالصفحة بتشتغل سواء اتفتحت مباشرة أو اتفتحت من الشريط السفلي (shell). */
 (function () {
-  var HOME = document.getElementById('toolsHome'),
-      VIEW = document.getElementById('toolView'),
-      HOST = document.getElementById('toolHost'),
-      POOL = document.getElementById('toolPool'),
-      BACK = document.getElementById('backBtn');
-  if (!HOME || !VIEW || !HOST || !POOL || !BACK) return;
-
   var KEY = 'masaha.favtools';
+
+  function byId(id) { return document.getElementById(id); }
 
   function up(el, sel) {
     while (el && el.nodeType === 1) {
@@ -51,7 +48,11 @@
       for (var c = 0; c < cards.length; c++) grids[g].appendChild(cards[c]);
     }
   }
+
   function openTool(id) {
+    var HOME = byId('toolsHome'), VIEW = byId('toolView'),
+        HOST = byId('toolHost'), POOL = byId('toolPool');
+    if (!HOME || !VIEW || !HOST || !POOL) return;
     var sec = POOL.querySelector('#' + id);
     if (!sec) return;
     HOST.appendChild(sec);
@@ -60,6 +61,9 @@
     window.scrollTo(0, 0);
   }
   function back() {
+    var HOME = byId('toolsHome'), VIEW = byId('toolView'),
+        HOST = byId('toolHost'), POOL = byId('toolPool');
+    if (!HOME || !VIEW || !HOST || !POOL) return;
     var sec = HOST.firstElementChild;
     if (sec) POOL.appendChild(sec);
     VIEW.hidden = true;
@@ -67,7 +71,24 @@
     window.scrollTo(0, 0);
   }
 
+  /* بيتنده أول تحميل + عند كل زيارة للصفحة من الـshell */
+  function init() {
+    var HOME = byId('toolsHome'), VIEW = byId('toolView'),
+        HOST = byId('toolHost'), POOL = byId('toolPool');
+    if (!HOME || !VIEW || !HOST || !POOL) return;
+    var sec = HOST.firstElementChild;
+    if (sec) POOL.appendChild(sec);
+    VIEW.hidden = true;
+    HOME.hidden = false;
+    POOL.style.display = 'none';
+    applyFavs();
+    sortGrids();
+  }
+  window.MasahaInit_toolsUI = init;
+
+  /* المستمعين على document مرة واحدة بس، والعناصر بتتقرأ جوه كل حدث */
   document.addEventListener('click', function (e) {
+    if (!byId('toolsHome')) return;
     var st = up(e.target, '.qstar');
     if (st) {
       e.preventDefault();
@@ -89,12 +110,15 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !VIEW.hidden) back();
+    var VIEW = byId('toolView');
+    if (e.key === 'Escape' && VIEW && !VIEW.hidden) back();
   });
 
-  BACK.addEventListener('click', back);
+  document.addEventListener('click', function (e) {
+    var b = up(e.target, '#backBtn');
+    if (b) back();
+  });
 
-  POOL.style.display = 'none';
-  applyFavs();
-  sortGrids();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
