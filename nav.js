@@ -108,3 +108,28 @@
   });
   apply();
 })();
+
+/* شاشة البداية جوه التطبيق: شعار + بلوك الحقوق والنسبة تحت */
+(function () {
+  try {
+    if (!window.MasahaApp) return;
+    if (sessionStorage.getItem('msh_splash')) return;
+    sessionStorage.setItem('msh_splash', '1');
+    var mark = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m15 9-2.2 5.2L9 15l2.2-5.2z"/></svg>';
+    var el = document.createElement('div');
+    el.id = 'masahaSplash';
+    el.innerHTML = '<span class="sp-mark">' + mark + '</span>' +
+      '<div class="sp-name">مساحة | GIS</div>' +
+      '<div class="sp-sub">منصة مهندسي المساحة والطلاب</div>' +
+      '<div class="sp-bot">' +
+        '<span>مساحة | GIS</span>' +
+        '<span>جميع الحقوق محفوظة © 2026</span>' +
+        '<span>تصميم وتطوير وإشراف: المهندس/ سيف أحمد التهامي</span>' +
+      '</div>';
+    document.body.appendChild(el);
+    window.setTimeout(function () {
+      el.className = 'out';
+      window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 420);
+    }, 1400);
+  } catch (e) {}
+})();
