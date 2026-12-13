@@ -922,7 +922,7 @@ main[data-skeleton] .sk-c{height:136px;margin:14px 0;border-radius:18px;backgrou
   .fab-bot svg{width:24px;height:24px}
 }
 /* مساحة فاضية أسفل المحتوى وكروت الخرايط علشان الزر ميغطيش حاجة مهمة */
-main{padding-bottom:170px}
+main{padding-bottom:94px}
 #fieldMapCard{padding-bottom:64px}
 .mapcard,.map-card{padding-bottom:64px}
 /* ارتفاع الخرايط على الموبايل يخلي آخر الخريطة فوق الزر العايم */
@@ -943,7 +943,7 @@ html[data-theme="light"] .credit{border-top-color:#d6dde8;color:#6b7687}
 .credit .cr-name{direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:.2px}
 .credit + .copyright{margin-top:12px;padding-top:0;border-top:0}
 /* مساحة كفاية تحت سطر النسبة وحقوق النشر عشان زر البوت العايم ميغطيهمش */
-body[data-page="sources"] main,body[data-page="courses"] main{padding-bottom:200px}
+body[data-page="sources"] main,body[data-page="courses"] main{padding-bottom:94px}
 
 /* شاشة البداية جوه التطبيق: شعار + سطر الحقوق والنسبة تحت */
 #masahaSplash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);color:var(--text);opacity:1;transition:opacity .38s ease}
