@@ -27,15 +27,6 @@
         btn.classList.toggle('on', done);
         btn.textContent = done ? '✓ خلصته' : 'علّمه كخلصته';
       });
-      if (bar) {
-        var n = window.MG.doneCount();
-        var total = cards.length || 1;
-        var pct = Math.round(n / total * 100);
-        var isEn = !!(window.MasahaLang && window.MasahaLang.get && window.MasahaLang.get() === 'en');
-        bar.innerHTML = '<div class="progline"><span class="progtxt">تقدّمك: <b>' + n + '</b> من <b>' + total + '</b><span data-notr>' + (isEn ? ' courses' : ' كورس') + '</span></span>' +
-          '<span class="progbar"><span class="progfill" style="width:' + pct + '%"></span></span>' +
-          '</div>';
-      }
     }
 
     if (cards.length) {
