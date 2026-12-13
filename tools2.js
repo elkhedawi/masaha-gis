@@ -1,7 +1,7 @@
 /* مساحة | GIS — أدوات إضافية: المسافة والسمت، محول الإحداثيات، المساحات والمحيط، المقطعات، الرفع الميداني */
 (function () {
   var C = window.Calc || {};
-  function fmt(n, d) { return C.fmt ? C.fmt(n, d) : String(n); }
+  function fmt(n, d) { var K = window.Calc || C; return K.fmt ? K.fmt(n, d) : String(n); }
   function t(s) { return window.__t ? window.__t(s) : s; }
   function el(id) { return document.getElementById(id); }
   function num(id) { var e = el(id); if (!e) return NaN; var v = String(e.value || '').replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 1632); }).trim(); return v === '' ? NaN : Number(v); }
@@ -195,6 +195,7 @@
 
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   ready(window.MasahaInit_tools = function () {
+    C = window.Calc || C; /* لو السكربتات اتحمّلت بترتيب مختلف */
     var pairs = [['dGo', runDist], ['cvGo', runCoord], ['shGo', runShapes], ['sxGo', runSection], ['lvGo', runLevel]];
     pairs.forEach(function (p) { var b = el(p[0]); if (b) b.addEventListener('click', p[1]); });
     var kind = el('shKind');
