@@ -3,9 +3,9 @@
    ولو الصفحة لسه مش جاهزة بيظهر هيكل تحميل (skeleton) بدل شاشة فاضية. */
 (function () {
   var PAGES = { 'index.html': 1, 'tools.html': 1, 'maps.html': 1, 'courses.html': 1 };
-  var HOOK = { 'tools.html': ['MasahaInit_tools'], 'maps.html': ['maps', 'MasahaInit_worldmap'], 'courses.html': ['MasahaInit_courses'] };
+  var HOOK = { 'tools.html': [], 'maps.html': ['maps', 'MasahaInit_worldmap'], 'courses.html': ['MasahaInit_courses'] };
   /* هوكات بتتنده في كل زيارة (العناصر جديدة كل مرة، فمفيش تكرار في المستمعين) */
-  var ALWAYS = { 'courses.html': ['MasahaInit_courseFilters'] };
+  var ALWAYS = { 'tools.html': ['MasahaInit_toolsCalc', 'MasahaInit_toolsUI', 'MasahaInit_tools'], 'courses.html': ['MasahaInit_courseFilters'] };
   var cache = {}, loaded = {}, visited = {};
 
   function norm(href) { try { var u = new URL(href, location.href); return (u.pathname.split('/').pop() || 'index.html'); } catch (e) { return ''; } }
@@ -15,6 +15,7 @@
       if (loaded[src]) { res(); return; }
       loaded[src] = 1;
       var el = document.createElement('script');
+      el.async = false; /* ترتيب التنفيذ زي ترتيب الصفحة */
       el.src = src; el.onload = res; el.onerror = res;
       document.body.appendChild(el);
     });
