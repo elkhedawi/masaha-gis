@@ -305,6 +305,8 @@ input[type=file]{padding:10px;font-size:12.5px;color:#c3ccd8}
 .tl2-list span:not(:last-child)::after{content:"·";color:var(--cyan);margin:0 10px;font-weight:800}
 .ttile{grid-column:span 2}.ttile:nth-child(n+4){grid-column:span 3}
 .cbtns{flex-wrap:wrap;gap:8px}.cbtns .cbtn{flex:1 1 calc(50% - 4px);justify-content:center;padding:10px 6px;font-size:13px;gap:6px}
+.cbtns.round{justify-content:center;gap:16px}.cbtns.round .cbtn{flex:0 0 auto;width:52px;height:52px;padding:0;border-radius:50%;gap:0}
+.cbtns.round .cbtn svg{width:24px;height:24px}.cbtns.round .clbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== world map (Leaflet) ===== */
 #map{height:340px;border-radius:16px;overflow:hidden;border:1px solid var(--line2);margin-top:12px;background:#0a0d13;z-index:0}
@@ -507,8 +509,10 @@ html[dir="ltr"] textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace
 .cl-t{margin:0 0 14px;font-size:14px;line-height:1.9;color:var(--muted,#9aa7b5)}
 .cl-btn{display:inline-block;min-height:46px;line-height:46px;padding:0 28px;border-radius:14px;background:#c8f751;color:#0b1017;font-weight:800;text-decoration:none}
 .cl-row{display:flex;gap:8px;margin-top:14px}
-.cl-row .cbtn{flex:1;min-width:0;padding:10px 3px;font-size:12px;gap:5px;white-space:nowrap}
-.cl-row .cbtn svg{width:17px;height:17px;flex:0 0 auto}
+.cl-row{justify-content:center;gap:14px}
+.cl-row .cbtn{flex:0 0 auto;width:48px;height:48px;padding:0;border-radius:50%;justify-content:center;gap:0}
+.cl-row .cbtn svg{width:22px;height:22px;flex:0 0 auto}
+.cl-row .clbl{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .visits{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--muted,#9aa7b5)}
 .visits[hidden]{display:none}
 .visits b{color:#c8f751;font-size:15px}
